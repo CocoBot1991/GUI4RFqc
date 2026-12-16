@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 620" width="1120" height="620" font-family="-apple-system, BlinkMacSystemFont, PingFang SC, Microsoft YaHei, Helvetica, sans-serif">
+  <rect width="1120" height="620" fill="#f7f9fa" rx="10"/>
+  <rect x="20" y="18" width="1080" height="584" rx="8" fill="#ffffff" stroke="#b8c6cf" stroke-width="1.5"/>
+  <rect x="20" y="18" width="1080" height="30" rx="8" fill="#1b3a4b"/>
+  <rect x="20" y="38" width="1080" height="10" fill="#1b3a4b"/>
+  <circle cx="38" cy="33" r="5" fill="#e06c75"/><circle cx="54" cy="33" r="5" fill="#e5c07b"/><circle cx="70" cy="33" r="5" fill="#98c379"/>
+  <text x="560" y="37" fill="#eef5f7" font-size="13" font-weight="600" text-anchor="middle">GUI4RFqc · Receiver Function Quality Control（主窗口布局示意）</text>
+
+  <!-- 1 菜单栏 -->
+  <rect x="20" y="48" width="1080" height="24" fill="#edf2f5" stroke="#cfd9df" stroke-width="1"/>
+  <text x="36" y="64" fill="#1b3a4b" font-size="12" font-weight="600">File    View    Sort    Help</text>
+  <circle cx="242" cy="60" r="10" fill="#0d6e6e"/><text x="242" y="64" fill="#fff" font-size="11" font-weight="700" text-anchor="middle">1</text>
+  <text x="260" y="64" fill="#425b68" font-size="11">系统菜单栏（保存会话、导出图件/审计表/接受集 H5、视图筛选、排序、中英文手册）</text>
+
+  <!-- 标题与组摘要 -->
+  <text x="36" y="96" fill="#1b3a4b" font-size="17" font-weight="700">Receiver Function QC</text>
+  <text x="1084" y="95" fill="#526a78" font-size="11.5" text-anchor="end">N 12  ·  Live 12  ·  n_eff 11.4  ·  Converged (4)</text>
+
+  <!-- 2 顶部五维分箱导航 -->
+  <rect x="32" y="106" width="1056" height="48" rx="6" fill="#f3f7f9" stroke="#cbd7de" stroke-width="1"/>
+  <g font-size="10.5" fill="#354d5a">
+    <text x="44" y="121" font-weight="600">Gaussian [G]</text><rect x="44" y="126" width="84" height="21" rx="3" fill="#fff" stroke="#a6bac6"/><text x="52" y="140">RF0.5 ▾</text>
+    <text x="140" y="121" font-weight="600">Station [S]</text><rect x="140" y="126" width="84" height="21" rx="3" fill="#fff" stroke="#a6bac6"/><text x="148" y="140">ULM ▾</text>
+    <text x="236" y="121" font-weight="600">Year [T]</text><rect x="236" y="126" width="84" height="21" rx="3" fill="#fff" stroke="#a6bac6"/><text x="244" y="140">2024 ▾</text>
+    <text x="332" y="121" font-weight="600">BAZ [B]</text><rect x="332" y="126" width="98" height="21" rx="3" fill="#fff" stroke="#a6bac6"/><text x="340" y="140">270–315° ▾</text>
+    <text x="442" y="121" font-weight="600">p (s/km) [P]</text><rect x="442" y="126" width="98" height="21" rx="3" fill="#fff" stroke="#a6bac6"/><text x="450" y="140">0.05–0.06 ▾</text>
+    <text x="794" y="121" font-weight="600">Display</text><rect x="794" y="126" width="96" height="21" rx="3" fill="#fff" stroke="#a6bac6"/><text x="802" y="140">RF R / ZRT ▾</text>
+    <rect x="904" y="124" width="96" height="24" rx="4" fill="#1b3a4b"/><text x="952" y="140" fill="#fff" font-weight="600" text-anchor="middle">References</text>
+  </g>
+  <circle cx="1064" cy="130" r="10" fill="#0d6e6e"/><text x="1064" y="134" fill="#fff" font-size="11" font-weight="700" text-anchor="middle">2</text>
+
+  <!-- 3 审阅控制栏 -->
+  <rect x="32" y="160" width="1056" height="34" rx="6" fill="#eef4f2" stroke="#bfd3cd" stroke-width="1"/>
+  <g font-size="11" fill="#1f3a47">
+    <text x="44" y="181" font-weight="600">Stage</text><rect x="82" y="167" width="84" height="20" rx="3" fill="#fff" stroke="#9db5b0"/><text x="89" y="181">Decon ▾</text>
+    <text x="176" y="181" font-weight="600">Scope</text><rect x="218" y="167" width="84" height="20" rx="3" fill="#fff" stroke="#9db5b0"/><text x="225" y="181">Group ▾</text>
+    <text x="312" y="181" font-weight="600">View</text><rect x="348" y="167" width="96" height="20" rx="3" fill="#fff" stroke="#9db5b0"/><text x="355" y="181">All / Live ▾</text>
+    <rect x="458" y="166" width="68" height="22" rx="4" fill="#fff" stroke="#7d9d96"/><text x="492" y="181" text-anchor="middle">Rules…</text>
+    <rect x="534" y="166" width="82" height="22" rx="4" fill="#fff" stroke="#7d9d96"/><text x="575" y="181" text-anchor="middle">Windows…</text>
+    <rect x="624" y="166" width="122" height="22" rx="4" fill="#d97706"/><text x="685" y="181" fill="#fff" font-weight="600" text-anchor="middle">Apply preview [A]</text>
+    <rect x="754" y="166" width="68" height="22" rx="4" fill="#fff" stroke="#7d9d96"/><text x="788" y="181" text-anchor="middle">Preview</text>
+    <rect x="830" y="166" width="90" height="22" rx="4" fill="#fff" stroke="#7d9d96"/><text x="875" y="181" text-anchor="middle">Iterate Stat</text>
+  </g>
+  <circle cx="1064" cy="177" r="10" fill="#0d6e6e"/><text x="1064" y="181" fill="#fff" font-size="11" font-weight="700" text-anchor="middle">3</text>
+
+  <!-- 4 绘图区 -->
+  <rect x="32" y="202" width="648" height="328" rx="6" fill="#ffffff" stroke="#b9c8d2" stroke-width="1.2"/>
+  <rect x="44" y="218" width="380" height="232" fill="#fcfdfe" stroke="#d5e0e6"/>
+  <text x="52" y="232" fill="#1b3a4b" font-size="11" font-weight="700">接收函数道集（蓝正红负，与右侧道表严格同行序）</text>
+  <line x1="120" y1="220" x2="120" y2="448" stroke="#617484" stroke-dasharray="4 3"/>
+  <rect x="45" y="294" width="378" height="22" fill="#c7e3f7" opacity="0.75"/>
+  <rect x="45" y="346" width="378" height="22" fill="#ffebbd" opacity="0.85"/>
+  <text x="130" y="309" fill="#1c4a6b" font-size="10">当前高亮选中道（浅蓝横带）</text>
+  <text x="130" y="361" fill="#825305" font-size="10">自动规则预览命中道（浅黄横带）</text>
+  <rect x="434" y="218" width="234" height="232" fill="#fcfdfe" stroke="#d5e0e6"/>
+  <text x="551" y="232" fill="#1b3a4b" font-size="11" font-weight="700" text-anchor="middle">当前 Stage 指标散点列</text>
+  <text x="551" y="250" fill="#526a78" font-size="10" text-anchor="middle">Decon：SNR1 · SNR2 · PKA · AKA · ε · F</text>
+  <text x="551" y="266" fill="#526a78" font-size="10" text-anchor="middle">Trace：T4 peak · T5 Δamp · T6 run</text>
+  <text x="551" y="282" fill="#526a78" font-size="10" text-anchor="middle">Stat：SW · COR · RFQI</text>
+  <rect x="44" y="458" width="380" height="44" fill="#f7fafc" stroke="#d5e0e6"/>
+  <text x="54" y="476" fill="#1b3a4b" font-size="10.5" font-weight="600">底部组内 Live 稳健参考道（SEISPP RobustSNR）</text>
+  <text x="54" y="492" fill="#526a78" font-size="9.5">横轴：相对理论 P 到时 (s) · 下方附 Matplotlib 缩放工具栏</text>
+  <rect x="44" y="506" width="624" height="18" rx="3" fill="#edf2f5"/>
+  <text x="54" y="519" fill="#526a78" font-size="9.5">⌂ Home   ← Back   → Forward   ✥ Pan   🔍 Zoom   ⊞ Subplots   💾 Save</text>
+  <circle cx="660" cy="218" r="10" fill="#0d6e6e"/><text x="660" y="222" fill="#fff" font-size="11" font-weight="700" text-anchor="middle">4</text>
+
+  <!-- 5 道表与审阅按钮 -->
+  <rect x="690" y="202" width="398" height="328" rx="6" fill="#ffffff" stroke="#b9c8d2" stroke-width="1.2"/>
+  <text x="702" y="220" fill="#1b3a4b" font-size="11" font-weight="600">☐ Select page (N) 全选当前页</text>
+  <text x="1054" y="220" fill="#526a78" font-size="10.5" text-anchor="end">勾选数 / 高亮道</text>
+  <rect x="700" y="228" width="378" height="218" fill="#fcfdfe" stroke="#d5e0e6"/>
+  <rect x="700" y="228" width="378" height="22" fill="#e9f0f4"/>
+  <text x="708" y="243" fill="#1b3a4b" font-size="10.5" font-weight="700">✓  #   Event           Decision   SNR1    F     BAZ    p</text>
+  <rect x="701" y="274" width="376" height="20" fill="#c7e3f7" opacity="0.65"/>
+  <rect x="701" y="316" width="376" height="20" fill="#fff2d9"/>
+  <g font-size="10" fill="#263746" font-family="ui-monospace, Menlo, monospace">
+    <text x="708" y="267">☐  1  ULM20240110...  accepted   11.2  0.88  295.1  0.056</text>
+    <text x="708" y="288">☐  2  ULM20240214...  unreview.   9.8  0.84  301.4  0.054</text>
+    <text x="708" y="309">☑  3  ULM20240322...  unreview.   6.4  0.75  288.0  0.058</text>
+    <text x="708" y="330">☐  4  ULM20240405...  unreview.   1.1  0.49  279.6  0.055</text>
+  </g>
+  <g font-size="10.5">
+    <rect x="700" y="454" width="76" height="24" rx="4" fill="#226640"/><text x="738" y="470" fill="#fff" font-weight="600" text-anchor="middle">Accept [Y]</text>
+    <rect x="784" y="454" width="76" height="24" rx="4" fill="#944944"/><text x="822" y="470" fill="#fff" font-weight="600" text-anchor="middle">Reject [N]</text>
+    <rect x="868" y="454" width="72" height="24" rx="4" fill="#edf2f5" stroke="#9eb1bc"/><text x="904" y="470" fill="#1b3a4b" text-anchor="middle">Restore</text>
+    <rect x="700" y="484" width="78" height="24" rx="4" fill="#edf2f5" stroke="#9eb1bc"/><text x="739" y="500" fill="#1b3a4b" text-anchor="middle">Details [D]</text>
+    <rect x="786" y="484" width="128" height="24" rx="4" fill="#edf2f5" stroke="#9eb1bc"/><text x="850" y="500" fill="#1b3a4b" text-anchor="middle">Event waveforms [E]</text>
+    <rect x="922" y="484" width="90" height="24" rx="4" fill="#edf2f5" stroke="#9eb1bc"/><text x="967" y="500" fill="#1b3a4b" text-anchor="middle">Compare [C]</text>
+  </g>
+  <text x="700" y="523" fill="#526a78" font-size="10">当前高亮道五元身份、审阅状态与剔除原因摘要</text>
+  <circle cx="1072" cy="218" r="10" fill="#0d6e6e"/><text x="1072" y="222" fill="#fff" font-size="11" font-weight="700" text-anchor="middle">5</text>
+
+  <!-- 6 底栏 -->
+  <rect x="32" y="538" width="1056" height="32" rx="6" fill="#f3f7f9" stroke="#cbd7de" stroke-width="1"/>
+  <g font-size="11" fill="#1b3a4b">
+    <text x="44" y="558">‹  翻页  ›   Rows [80 ▾]   Display gain [auto] [Set] 灰字显示倍率</text>
+    <text x="748" y="558">Undo [J]   Redo [U]   Cutoff from selection… [O]</text>
+  </g>
+  <circle cx="1064" cy="554" r="10" fill="#0d6e6e"/><text x="1064" y="558" fill="#fff" font-size="11" font-weight="700" text-anchor="middle">6</text>
+  <text x="36" y="592" fill="#526a78" font-size="10.5">状态栏：会话路径 · 后台读写进度 · 当前 Stage/Scope 规则预览命中计数</text>
+</svg>

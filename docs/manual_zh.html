@@ -1,0 +1,1346 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>GUI4RFqc 用户使用手册（v1.0.0）</title>
+<style>
+  @page {
+    size: A4;
+    margin: 20mm 18mm 20mm 18mm;
+    @top-left {
+      content: "GUI4RFqc 用户使用手册 · v1.0.0";
+      font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+      font-size: 8.5pt;
+      color: #5b7280;
+      border-bottom: 0.5pt solid #cfdbe3;
+      padding-bottom: 3pt;
+      margin-bottom: 6pt;
+    }
+    @top-right {
+      content: "远震 P 波接收函数交互式质量控制工具";
+      font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+      font-size: 8.5pt;
+      color: #5b7280;
+      border-bottom: 0.5pt solid #cfdbe3;
+      padding-bottom: 3pt;
+      margin-bottom: 6pt;
+    }
+    @bottom-left {
+      content: "https://github.com/CocoBot1991/GUI4RFqc";
+      font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+      font-size: 8pt;
+      color: #6b818f;
+    }
+    @bottom-right {
+      content: "第 " counter(page) " 页 / 共 " counter(pages) " 页";
+      font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+      font-size: 8.5pt;
+      color: #465d6b;
+    }
+  }
+  @page :first {
+    margin: 0;
+    @top-left { content: none; }
+    @top-right { content: none; }
+    @bottom-left { content: none; }
+    @bottom-right { content: none; }
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", -apple-system, sans-serif;
+    font-size: 9.6pt;
+    line-height: 1.62;
+    color: #1f2f3a;
+    background: #ffffff;
+  }
+
+  /* 封面 */
+  .cover {
+    width: 210mm;
+    height: 297mm;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background: linear-gradient(180deg, #163344 0%, #163344 37%, #ffffff 37%, #ffffff 100%);
+    padding: 26mm 22mm 20mm 22mm;
+    page-break-after: always;
+  }
+  .cover-top { color: #ffffff; }
+  .cover-badge {
+    display: inline-block;
+    padding: 4pt 10pt;
+    border-radius: 3pt;
+    background: rgba(13, 158, 150, 0.25);
+    border: 1pt solid #38b2ac;
+    color: #c8f5f2;
+    font-size: 8.5pt;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    margin-bottom: 14pt;
+  }
+  .cover-title {
+    font-size: 34pt;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin: 0 0 8pt 0;
+    line-height: 1.1;
+  }
+  .cover-subtitle {
+    font-size: 14pt;
+    font-weight: 400;
+    color: #d6e6ef;
+    margin: 0 0 12pt 0;
+    max-width: 160mm;
+    line-height: 1.45;
+  }
+  .cover-rule {
+    width: 58mm;
+    height: 3pt;
+    background: #14a098;
+    border: none;
+    margin: 12pt 0 0 0;
+  }
+  .cover-mid { margin-top: 12mm; }
+  .cover-card {
+    background: #f7fafb;
+    border: 1pt solid #d2dfe7;
+    border-radius: 6pt;
+    padding: 12pt 14pt;
+    margin-bottom: 14pt;
+  }
+  .cover-card img { width: 100%; height: auto; display: block; border-radius: 3pt; }
+  .cover-card-caption {
+    font-size: 8.2pt;
+    color: #536b7a;
+    margin-top: 6pt;
+    text-align: center;
+  }
+  .cover-meta {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 9pt;
+    margin-top: 8pt;
+  }
+  .cover-meta td {
+    padding: 5pt 8pt;
+    border-bottom: 0.6pt solid #e0e8ee;
+    vertical-align: top;
+  }
+  .cover-meta td.k { width: 28%; font-weight: 700; color: #1b3a4b; }
+  .cover-footer {
+    border-top: 1pt solid #cfdbe3;
+    padding-top: 10pt;
+    font-size: 8.4pt;
+    color: #58707e;
+    display: flex;
+    justify-content: space-between;
+  }
+
+  /* 正文排版 */
+  section.chapter { page-break-before: always; }
+  section.chapter.first-section { page-break-before: auto; }
+  h1 {
+    font-size: 17.5pt;
+    font-weight: 800;
+    color: #163344;
+    border-bottom: 2pt solid #0d6e6e;
+    padding-bottom: 4pt;
+    margin: 0 0 12pt 0;
+  }
+  h1 .ch-num { color: #0d6e6e; font-weight: 700; margin-right: 7pt; }
+  h2 {
+    font-size: 12pt;
+    font-weight: 700;
+    color: #1b3a4b;
+    margin: 14pt 0 6pt 0;
+    padding-left: 7pt;
+    border-left: 3pt solid #0d6e6e;
+    page-break-after: avoid;
+  }
+  h3 {
+    font-size: 10.2pt;
+    font-weight: 700;
+    color: #26485b;
+    margin: 9pt 0 4pt 0;
+    page-break-after: avoid;
+  }
+  p { margin: 0 0 7pt 0; text-align: justify; }
+  ul, ol { margin: 3pt 0 8pt 0; padding-left: 18pt; }
+  li { margin-bottom: 3pt; }
+  a { color: #0d6e6e; text-decoration: none; }
+  code {
+    font-family: "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+    font-size: 8.4pt;
+    background: #eef4f7;
+    color: #163344;
+    padding: 0.8pt 3.5pt;
+    border-radius: 2.5pt;
+  }
+  pre {
+    font-family: "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+    font-size: 8.1pt;
+    line-height: 1.45;
+    background: #f4f8fa;
+    border: 0.8pt solid #d2dfe7;
+    border-left: 3pt solid #1b3a4b;
+    border-radius: 3pt;
+    padding: 8pt 10pt;
+    margin: 6pt 0 10pt 0;
+    white-space: pre-wrap;
+    word-break: break-word;
+    break-inside: avoid;
+  }
+  pre code { background: none; padding: 0; font-size: inherit; }
+
+  /* 目录 */
+  .toc-box {
+    background: #f8fbfc;
+    border: 0.8pt solid #d4e1e8;
+    border-radius: 5pt;
+    padding: 12pt 16pt;
+  }
+  .toc-list { list-style: none; padding-left: 0; margin: 0; }
+  .toc-list > li { margin: 5pt 0; font-weight: 700; color: #163344; font-size: 9.8pt; }
+  .toc-sub { list-style: none; padding-left: 16pt; margin: 2pt 0 5pt 0; font-weight: 400; font-size: 8.9pt; color: #3d5665; }
+  .toc-sub li { margin: 1.5pt 0; }
+
+  /* 表格 */
+  table.data {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 7pt 0 11pt 0;
+    font-size: 8.5pt;
+    break-inside: auto;
+  }
+  table.data thead { display: table-header-group; }
+  table.data tr { break-inside: avoid; }
+  table.data th {
+    background: #1b3a4b;
+    color: #ffffff;
+    font-weight: 700;
+    text-align: left;
+    padding: 5pt 6.5pt;
+    border: 0.5pt solid #1b3a4b;
+  }
+  table.data th code {
+    background: rgba(255, 255, 255, 0.16);
+    color: #ffffff;
+  }
+  table.data td {
+    padding: 4.5pt 6.5pt;
+    border: 0.5pt solid #d4dfe6;
+    vertical-align: top;
+  }
+  table.data tbody tr:nth-child(even) { background: #f7fafc; }
+  table.data td.num, table.data th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  table.data td.mono { font-family: "SFMono-Regular", Menlo, Consolas, monospace; font-size: 8pt; }
+  tr.hl-good td { background: #eaf7f0 !important; }
+  tr.hl-warn td { background: #fff7e6 !important; }
+  tr.hl-bad td { background: #fdf0ef !important; }
+
+  /* 提示框与公式块 */
+  .callout {
+    background: #f2f8f7;
+    border: 0.8pt solid #bad7d4;
+    border-left: 3.5pt solid #0d6e6e;
+    border-radius: 3pt;
+    padding: 8pt 10pt;
+    margin: 7pt 0 10pt 0;
+    font-size: 8.9pt;
+    break-inside: avoid;
+  }
+  .callout.warn {
+    background: #fff9ed;
+    border-color: #ebd09d;
+    border-left-color: #d97706;
+  }
+  .callout strong.label {
+    display: inline-block;
+    color: #0d6e6e;
+    margin-right: 5pt;
+    font-size: 8.4pt;
+  }
+  .callout.warn strong.label { color: #b45309; }
+
+  .formula {
+    background: #f8fafc;
+    border: 0.8pt solid #d5e1e8;
+    border-left: 3pt solid #2166ac;
+    border-radius: 3pt;
+    padding: 7pt 11pt;
+    margin: 6pt 0 9pt 0;
+    font-family: Georgia, "Times New Roman", "PingFang SC", serif;
+    font-size: 10pt;
+    color: #162633;
+    break-inside: avoid;
+  }
+  .formula .eq-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 2pt 0;
+  }
+  .formula .eq-num {
+    font-family: -apple-system, Helvetica, Arial, sans-serif;
+    font-size: 8.4pt;
+    color: #5b7280;
+    margin-left: 10pt;
+    white-space: nowrap;
+  }
+  .frac {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    vertical-align: middle;
+    margin: 0 2pt;
+    font-size: 92%;
+    line-height: 1.15;
+  }
+  .frac > span:first-child { border-bottom: 0.7pt solid #162633; padding: 0 3pt 1pt 3pt; }
+  .frac > span:last-child { padding: 1pt 3pt 0 3pt; }
+  .math-var { font-style: italic; }
+
+  /* 图件 */
+  figure {
+    margin: 8pt 0 11pt 0;
+    padding: 7pt;
+    background: #ffffff;
+    border: 0.8pt solid #d4dfe6;
+    border-radius: 4pt;
+    break-inside: avoid;
+  }
+  figure img { width: 100%; height: auto; display: block; margin: 0 auto; }
+  figure.narrow img { width: 76%; }
+  figcaption {
+    margin-top: 6pt;
+    font-size: 8.3pt;
+    line-height: 1.48;
+    color: #465d6b;
+  }
+  figcaption strong { color: #163344; }
+
+  /* 命令参考卡片 */
+  .cmd-card {
+    border: 0.8pt solid #cbd9e2;
+    border-radius: 4pt;
+    margin: 8pt 0 11pt 0;
+    break-inside: avoid;
+  }
+  .cmd-head {
+    background: #edf3f7;
+    border-bottom: 0.8pt solid #cbd9e2;
+    padding: 5pt 9pt;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+  .cmd-name {
+    font-family: "SFMono-Regular", Menlo, Consolas, monospace;
+    font-size: 10pt;
+    font-weight: 700;
+    color: #163344;
+    white-space: nowrap;
+    margin-right: 10pt;
+  }
+  .cmd-role { font-size: 8.3pt; color: #4f6775; }
+  .cmd-body { padding: 7pt 9pt; font-size: 8.7pt; }
+  .cmd-body p { margin-bottom: 5pt; }
+
+  .kbd {
+    display: inline-block;
+    font-family: "SFMono-Regular", Menlo, Consolas, monospace;
+    font-size: 8pt;
+    font-weight: 700;
+    background: #f1f5f8;
+    border: 0.8pt solid #9db3c1;
+    border-bottom-width: 1.6pt;
+    border-radius: 3pt;
+    padding: 0.5pt 4pt;
+    color: #163344;
+  }
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 10pt; }
+</style>
+</head>
+<body>
+
+<!-- ==================== 封面 ==================== -->
+<div class="cover">
+  <div class="cover-top">
+    <div class="cover-badge">正式用户使用手册与技术参考 · v1.0.0</div>
+    <h1 class="cover-title" style="color:#fff; border:none; padding:0; margin-bottom:8pt;">GUI4RFqc</h1>
+    <p class="cover-subtitle">远震 P 波接收函数分阶段交互式质量控制（QC）与配套计算工具包</p>
+    <hr class="cover-rule">
+  </div>
+
+  <div class="cover-mid">
+    <div class="cover-card">
+      <img src="figures/gather_r.png" alt="GUI4RFqc CN.ULM 实机道集图件">
+      <div class="cover-card-caption">GUI4RFqc 实机渲染图件：公开台站 CN.ULM（RF0.5 · 2023 · BAZ 135–180° · p 0.04–0.05 s/km）</div>
+    </div>
+
+    <table class="cover-meta">
+      <tr><td class="k">软件平台</td><td>GUI4RFqc（Python 3.10+ · Tkinter / Matplotlib / ObsPy / rf / h5py）</td></tr>
+      <tr><td class="k">发布版本与协议</td><td>v1.0.0 · MIT License（开源免费，支持学术与科研再分发）</td></tr>
+      <tr><td class="k">代码仓库</td><td>https://github.com/CocoBot1991/GUI4RFqc</td></tr>
+      <tr><td class="k">理论方法来源</td><td>Yang, Pavlis &amp; Wang (2016, <em>BSSA</em>)；Pavlis &amp; Vernon (2010, <em>C&amp;G</em>)；Ligorria &amp; Ammon (1999, <em>BSSA</em>)</td></tr>
+      <tr><td class="k">内置公开测试数据</td><td>加拿大国家地震台网（CNSN）<strong>CN.ULM</strong> 台站（2023–2024 年 31 次远震，含 RF0.5 与 RF1.0）</td></tr>
+      <tr><td class="k">配套英文手册</td><td>English Edition: <code>docs/GUI4RFqc_User_Manual_EN.pdf</code></td></tr>
+    </table>
+  </div>
+
+  <div class="cover-footer">
+    <span>GUI4RFqc 官方双语技术文档</span>
+    <span>独立净室 Python 实现 · MIT License</span>
+  </div>
+</div>
+
+<!-- ==================== 目录 ==================== -->
+<section class="chapter first-section" id="toc">
+  <h1>目录</h1>
+  <div class="toc-box">
+    <ol class="toc-list">
+      <li><a href="#ch1">第 1 章　概述与科学背景</a>
+        <ul class="toc-sub">
+          <li>1.1 设计定位、核心原则与应用场景</li>
+          <li>1.2 参考文献溯源及与 <code>xtyangpsp/RFeditor</code> 的核心差异</li>
+          <li>1.3 端到端计算与质控流水线架构</li>
+        </ul>
+      </li>
+      <li><a href="#ch2">第 2 章　安装指南与五分钟快速上手</a>
+        <ul class="toc-sub">
+          <li>2.1 运行环境依赖与安装步骤</li>
+          <li>2.2 基于内置 <code>CN.ULM</code> 公开测试数据的快速演练</li>
+          <li>2.3 在自有台站数据上运行完整流程</li>
+        </ul>
+      </li>
+      <li><a href="#ch3">第 3 章　数据格式、SAC 头段与输出文件规范</a>
+        <ul class="toc-sub">
+          <li>3.1 去仪器响应 Z/N/E SAC 波形与三行清单（Manifest）规范</li>
+          <li>3.2 未归一化接收函数 HDF5（Schema 5.0）与元数据表 <code>info.&lt;STA&gt;.csv</code></li>
+          <li>3.3 可复现会话文件（<code>session.json</code>）与九类导出审计文件</li>
+        </ul>
+      </li>
+      <li><a href="#ch4">第 4 章　信号处理流水线与数学公式参考</a>
+        <ul class="toc-sub">
+          <li>4.1 发震对齐重采样与反褶积前预处理</li>
+          <li>4.2 迭代反褶积残差诊断（&epsilon;、<em>F</em>）与反褶积前信噪比（SNR1、SNR2）</li>
+          <li>4.3 单道振幅与形态畸变检测（PKA、AKA、Type 4 / 5 / 6）</li>
+          <li>4.4 五维分箱策略与组状态分级（<code>too_few</code> / <code>low_sample</code> / <code>ready</code>）</li>
+          <li>4.5 SEISPP <code>RobustSNR</code> 稳健迭代叠加与组统计指标（SW、COR、RFQI）</li>
+          <li>4.6 道集显示增益标定与质控后正向峰值归一化（<code>R_positive_peak_P_window_v2</code>）</li>
+        </ul>
+      </li>
+      <li><a href="#ch5">第 5 章　图形界面（GUI）交互操作手册</a>
+        <ul class="toc-sub">
+          <li>5.1 主窗口功能分区详解</li>
+          <li>5.2 五维分箱切换、视图筛选与 <code>RF R</code> / <code>RF ZRT</code> 道集显示</li>
+          <li>5.3 分阶段规则编辑、自动高亮预览与 <code>Iterate Stat</code> 迭代收敛</li>
+          <li>5.4 参考道对比、单道详情（Details）、多高斯对比（Compare）与原始事件波形</li>
+          <li>5.5 批量勾选、<code>Cutoff from selection…</code> 排序截断、撤销/重做与安全导出</li>
+        </ul>
+      </li>
+      <li><a href="#ch6">第 6 章　命令行工具参考手册</a>
+        <ul class="toc-sub">
+          <li><code>gui4rfqc</code> · <code>gui4rfqc-cli</code> · <code>gui4rfqc-rf</code> · <code>gui4rfqc-batch</code> · <code>gui4rfqc-normalize</code> · <code>prepare_ulm_demo.py</code></li>
+        </ul>
+      </li>
+      <li><a href="#ch7">第 7 章　端到端实战演练：CN.ULM 台站完整质控示范</a></li>
+      <li><a href="#ch8">第 8 章　快捷键速查与常见故障排查</a></li>
+      <li><a href="#appa">附录 A　参考文献、推荐引用与开源许可</a></li>
+    </ol>
+  </div>
+
+  <div class="callout" style="margin-top:12pt;">
+    <strong class="label">排版约定</strong>
+    命令与参数使用 <code>等宽字体</code>；单键快捷键使用键帽样式如 <span class="kbd">Y</span>、<span class="kbd">N</span>、<span class="kbd">A</span>；
+    菜单路径写作 <em>File → Export accepted H5…</em>；时间窗区间采用标准数学记号：<code>[a, b]</code> 表示闭区间，<code>[a, b)</code> 表示左闭右开区间（不含端点 <code>b</code>）。
+  </div>
+</section>
+
+<!-- ==================== 第 1 章 ==================== -->
+<section class="chapter" id="ch1">
+  <h1><span class="ch-num">1</span>概述与科学背景</h1>
+
+  <h2>1.1 设计定位、核心原则与应用场景</h2>
+  <p>
+    <strong>GUI4RFqc</strong> 是一套面向远震 P 波接收函数（Receiver Function, RF）研究者的跨平台开源 Python 桌面质控程序与配套计算流水线，
+    适用于地壳莫霍面（Moho）<em>H–κ</em> 叠加、共转换点（CCP）成像、壳幔间断面波形反演及多台阵接收函数数据清洗。
+    实际远震记录常受到背景噪声、反褶积不收敛、初动极性反转、尾部强尾波或长周期基线漂移污染；纯人工逐道目视挑选效率低且难以追溯，
+    而纯脚本硬阈值剔除则容易误杀有效地震相或漏掉形态畸变道。
+  </p>
+  <p>
+    GUI4RFqc 围绕五项工程与科研原则构建：
+  </p>
+  <ul>
+    <li><strong>输入数据严格只读：</strong> 对输入的 HDF5 与 CSV 元数据计算 SHA-256 指纹且永不原地改写；所有质控决策保存于独立 <code>session.json</code>，程序硬性禁止向 <code>RF0.5/</code> 或 <code>RF1.0/</code> 目录写入任何文件。</li>
+    <li><strong>质控前保留未归一化振幅：</strong> 接收函数计算阶段不做峰值归一化（<code>normalization="none"</code>），从而使 <code>PKA</code>、<code>AKA</code>、反褶积拟合度 <code>F</code> 及组内原始振幅参考道保持真实物理量纲；正向峰值归一化延迟至质控完成并导出接受集之后执行。</li>
+    <li><strong>三阶段递进质控与无损预览：</strong> 将质控清晰拆分为 <em>Decon</em>（反褶积与信噪比）、<em>Trace</em>（单道形态检测）与 <em>Stat</em>（组内稳健叠加统计）三个阶段；修改规则后实时以浅黄色高亮预览命中道，仅在用户显式按 <span class="kbd">A</span> 或点击 <em>Apply preview</em> 时写入决策。</li>
+    <li><strong>原始波形全链路溯源：</strong> 在任意接收函数道上按单键即可调出全时窗 Z/R/T 与 SNR1/SNR2 窗口详情（<span class="kbd">D</span>）、<code>RF0.5</code> 与 <code>RF1.0</code> 同尺度对比（<span class="kbd">C</span>）以及反褶积前去仪器响应 SAC 三分量波形（<span class="kbd">E</span>）。</li>
+    <li><strong>全过程可撤销与可审计：</strong> 所有手动勾选、批量剔除、阈值应用、窗口修改与 <code>Iterate Stat</code> 迭代均记录于撤销/重做历史栈，并支持一键导出九类结构化 CSV/JSON/NPZ 审计成果。</li>
+  </ul>
+
+  <h2>1.2 参考文献溯源及与 <code>xtyangpsp/RFeditor</code> 的核心差异</h2>
+  <p>
+    GUI4RFqc 的分阶段接收函数质控思想改编自 <strong>Yang, Pavlis &amp; Wang (2016)</strong>（<em>BSSA</em>, 106(5), 1948–1962）
+    并参考了其开源原型 <code>xtyangpsp/RFeditor</code>（C++/Antelope/SEISPP/Motif）的指标体系；
+    组内稳健参考道叠加完整复现了 <strong>Pavlis &amp; Vernon (2010)</strong>（<em>Computers &amp; Geosciences</em>, 36(7), 910–920）
+    的 SEISPP <code>RobustSNR</code>（<code>power=1</code>）算法；配套反褶积流程基于 Python <code>rf</code> 与 <code>ObsPy</code>
+    调用 <strong>Ligorria &amp; Ammon (1999)</strong> 时域迭代反褶积方法。
+  </p>
+  <div class="callout">
+    <strong class="label">独立净室实现声明</strong>
+    GUI4RFqc 是基于公开学术文献与数学定义完全独立重写的 Python 实现，不含任何复制自 <code>xtyangpsp/RFeditor</code> 的源代码，项目以 MIT License 开源发布。
+  </div>
+
+  <table class="data">
+    <thead>
+      <tr>
+        <th style="width:18%;">对比维度</th>
+        <th style="width:37%;">原始 <code>RFeditor</code>（Yang et al., 2016）</th>
+        <th style="width:45%;">GUI4RFqc（本项目扩展实现）</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>技术栈与跨平台</strong></td>
+        <td>C++ / Antelope 数据库 / SEISPP / X11-Motif（依赖特定 Unix 工作站环境）</td>
+        <td>纯 Python 3.10+ / Tkinter / Matplotlib / ObsPy / <code>rf</code> / HDF5（原生支持 macOS、Linux、Windows）</td>
+      </tr>
+      <tr>
+        <td><strong>反褶积与拟合度</strong></td>
+        <td>广义迭代反褶积（GID）配合反褶积成功指数 <code>DSI</code></td>
+        <td>Ligorria &amp; Ammon (1999) 时域迭代反褶积（<code>itmax=400</code>、<code>minderr=0.001</code>），直接输出残差能量比 <code>epsilon</code> 与互补拟合度 <code>F = 1 − epsilon</code></td>
+      </tr>
+      <tr>
+        <td><strong>反褶积前 SNR</strong></td>
+        <td>单一流程信噪比头段</td>
+        <td>反褶积前滤波 R 分量双时窗信噪比：宽窗 <code>SNR1</code>（<code>[0,50)</code>/<code>[-60,-10)</code> s）与近 P 窗 <code>SNR2</code>（<code>[0,10)</code>/<code>[-11,-1)</code> s），采用 <code>10 log10(RMS_s/RMS_n)</code>；反褶积前不做硬性 SNR 丢弃</td>
+      </tr>
+      <tr>
+        <td><strong>组内分箱维度</strong></td>
+        <td>按台站或粗略方位角/慢度子集分组</td>
+        <td>显式五维分箱：<code>(高斯宽度, 台站, UTC年份, BAZ箱, 慢度p箱)</code>，支持交互式调整箱宽并自动判定 <code>too_few</code> / <code>low_sample</code> / <code>ready</code></td>
+      </tr>
+      <tr>
+        <td><strong>单道形态检测</strong></td>
+        <td>Type 4（初动为负）、Type 5（尾部振幅过大）、Type 6（长周期漂移）</td>
+        <td>精确数字化窗控并补充连续诊断值（<code>type4_peak</code>、<code>type5_diff</code>、<code>type6_longest_s</code>、<code>type6_windows</code>），采用线性插值精确扫描零点与过零穿越</td>
+      </tr>
+      <tr>
+        <td><strong>稳健叠加与 RFQI</strong></td>
+        <td>SEISPP <code>RobustSNR</code>（<code>power=1</code>）、<code>SW</code>、<code>COR</code>、<code>RFQI</code></td>
+        <td>精确复现 <code>RobustSNR</code>，同时输出原始振幅与单位 L2 参考道、有效道数 <code>n_eff</code>、保留负值的有符号 <code>COR</code>、零保护 <code>RFQI</code> 与一键 <code>Iterate Stat</code></td>
+      </tr>
+      <tr>
+        <td><strong>交互与审计体验</strong></td>
+        <td>单分量道集查看与单道剔除/恢复</td>
+        <td>道集与道表严格同步排序、<code>RF R</code>/<code>RF ZRT</code> 切换、黄色无损自动预览、<code>Details</code>/<code>Compare</code>/<code>Event waveforms</code> 三弹窗、<code>Cutoff from selection…</code>、Undo/Redo、SHA-256 会话与九类审计导出</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>1.3 端到端计算与质控流水线架构</h2>
+  <p>
+    图 1.1 展示了 GUI4RFqc 支持的五阶段完整数据流：从发震时刻对齐的去仪器响应 Z/N/E SAC 波形出发，依次完成多高斯未归一化接收函数计算、
+    五维分箱交互式质控、可审计结果导出，以及面向下游成像/反演的质控后正向峰值归一化。
+  </p>
+  <figure>
+    <img src="figures/workflow_pipeline.svg" alt="GUI4RFqc 五阶段端到端流水线">
+    <figcaption><strong>图 1.1.</strong> GUI4RFqc 五阶段端到端流水线示意图：严格解耦未归一化接收函数计算、只读交互式分阶段质控、全量审计导出与质控后归一化校验。</figcaption>
+  </figure>
+</section>
+
+<!-- ==================== 第 2 章 ==================== -->
+<section class="chapter" id="ch2">
+  <h1><span class="ch-num">2</span>安装指南与五分钟快速上手</h1>
+
+  <h2>2.1 运行环境依赖与安装步骤</h2>
+  <p>
+    GUI4RFqc 需运行在 <strong>Python 3.10 及以上</strong>环境，并需具备可用的 <strong>Tk/Tcl（Tkinter）</strong> 图形库以及常见地震学科学计算包：
+    <code>numpy</code>、<code>scipy</code>、<code>pandas</code>、<code>h5py</code>、<code>matplotlib</code>、<code>obspy</code>、<code>rf</code> 与 <code>tqdm</code>。
+  </p>
+  <pre><code># 1. 克隆仓库
+git clone https://github.com/CocoBot1991/GUI4RFqc.git
+cd GUI4RFqc
+
+# 2. 创建独立虚拟环境（也可使用自带 tk 的 Conda/Miniforge 环境）
+python3 -m venv .venv
+source .venv/bin/activate
+
+# 3. 安装依赖并以可编辑模式安装 GUI4RFqc
+pip install -U pip
+pip install -r requirements.txt
+pip install -e .</code></pre>
+
+  <div class="callout warn">
+    <strong class="label">Tkinter 环境提示</strong>
+    在 Debian/Ubuntu Linux 系统中，若 <code>import tkinter</code> 报错，请执行 <code>sudo apt-get install python3-tk</code>。
+    在 macOS 系统中，建议使用 Conda/Miniforge（<code>conda install tk</code>）、python.org 官方安装包或 Homebrew 的 <code>python-tk</code>，以确保 Tk 8.6+ 正常渲染。
+  </div>
+
+  <h2>2.2 基于内置 <code>CN.ULM</code> 公开测试数据的快速演练</h2>
+  <p>
+    仓库内置了可直接运行的公开测试数据集 <code>example_data/</code>，数据采自加拿大国家地震台网（CNSN）宽频带台站
+    <strong>CN.ULM</strong>（加拿大曼尼托巴省 Lac du Bonnet，50.2503°N, 95.8750°W），包含 2023–2024 年间 31 次远震事件
+    （<em>M<sub>w</sub></em> 5.6–7.8，震中距 33.9°–87.9°）的 20 Hz 去仪器响应 Z/N/E SAC 波形以及 <code>RF0.5</code> 与 <code>RF1.0</code>
+    两套未归一化接收函数（总计 62 条记录，全部文件仅约 11 MB）。
+  </p>
+  <pre><code># 运行非交互式自检，验证 Tk 窗口与依赖完备性
+./scripts/run_gui.sh --selftest
+
+# 直接启动 GUI（默认自动加载 example_data/ 下的 CN.ULM 示例数据）
+gui4rfqc
+# 等价命令：python -m gui4rfqc  或  ./scripts/run_gui.sh</code></pre>
+  <p>
+    打开主窗口后，可按以下五步完成快速上手体验：
+  </p>
+  <ol>
+    <li><strong>查看默认旗舰分组：</strong> 在顶部导航栏选择 <code>Gaussian = RF0.5</code>、<code>Station = ULM</code>、<code>Year = 2023</code>、<code>BAZ = 135–180°</code>、<code>p = 0.04–0.05</code>（共 12 道）。可见底部 <em>Group reference</em> 在 <code>0 s</code> 处呈锐利正向直达 P 波，在约 <code>4.1 s</code> 处呈现典型的加拿大地盾莫霍面 Ps 转换震相。</li>
+    <li><strong>切换三分量展示：</strong> 将 <em>Display</em> 由 <code>RF R</code> 切换为 <code>RF ZRT</code>，同尺度核对 Z 分量脉冲宽度、R 分量 Ps 转换震相及 T 分量切向能量异常。</li>
+    <li><strong>体验 Decon 阶段自动预览：</strong> 点击 <em>Rules…</em>，勾选 <code>SNR1</code> 并填写 <code>Minimum = 2.0</code>，点击 <em>Done</em>。所有低信噪比道立即在道集与右侧表格同步高亮浅黄色（不改写任何状态）；确认无误后按 <span class="kbd">A</span>（或点击 <em>Apply preview</em>）批量剔除。</li>
+    <li><strong>一键溯源原始波形与多高斯对比：</strong> 选中任意地震道，依次按 <span class="kbd">D</span>（查看 <em>Details</em> 全时窗与 SNR 窗口）、<span class="kbd">C</span>（查看 <em>Compare</em> <code>RF0.5</code> vs <code>RF1.0</code>）、<span class="kbd">E</span>（查看 <em>Event waveforms</em> 去仪器响应 SAC 三分量）。在任意弹窗中按 <span class="kbd">Q</span> 即可关闭当前弹窗。</li>
+    <li><strong>执行 Stat 稳健迭代：</strong> 将 <em>Stage</em> 切换至 <code>Stat</code>，检视 <code>SW</code>、<code>COR</code> 与 <code>RFQI</code>，点击 <em>Iterate Stat</em> 对剩余活跃道重新计算 <code>RobustSNR</code> 参考道；任何操作均可按 <span class="kbd">J</span> 随时撤销。</li>
+  </ol>
+
+  <h2>2.3 在自有台站数据上运行完整流程</h2>
+  <p>
+    对于用户自有台站数据，只需按第 3 章规范准备去仪器响应 Z/N/E SAC 波形与三行清单 <code>data/waveform4rf_&lt;STA&gt;.dat</code>，即可依次运行批量计算、交互质控与质控后归一化：
+  </p>
+  <pre><code># 第一步：批量计算未归一化 RF0.5 与 RF1.0
+gui4rfqc-batch \
+  --manifest /path/to/project/data/waveform4rf_STA.dat \
+  --waveform-root /path/to/project/waveform_rf \
+  --output-root /path/to/project \
+  --gauss 0.5 1.0 --workers 4
+
+# 第二步：启动交互式 QC（会话文件须保存在 RF0.5/RF1.0 目录之外）
+gui4rfqc \
+  --root /path/to/project \
+  --session /path/to/project/qc_sessions/sta_qc.json
+
+# 第三步：对 GUI 导出的 accepted-rf.h5 执行正向峰值归一化与自检
+gui4rfqc-normalize \
+  --input /path/to/project/qc_exports/accepted-rf.h5 \
+  --output /path/to/project/qc_exports/accepted-rf-norm.h5</code></pre>
+</section>
+
+<!-- ==================== 第 3 章 ==================== -->
+<section class="chapter" id="ch3">
+  <h1><span class="ch-num">3</span>数据格式、SAC 头段与输出文件规范</h1>
+
+  <h2>3.1 去仪器响应 Z/N/E SAC 波形与三行清单（Manifest）规范</h2>
+  <p>
+    配套计算命令（<code>gui4rfqc-rf</code> / <code>gui4rfqc-batch</code>）与交互式波形弹窗（<em>Details</em>、<em>Event waveforms</em>）
+    读取已完成去仪器响应（输出速度场）并重采样至发震时刻共同网格（默认 20 Hz、时长 1000 s）的三分量 SAC 波形。必备头段字段见表 3.1：
+  </p>
+  <table class="data">
+    <thead>
+      <tr>
+        <th style="width:24%;">SAC 头段字段</th>
+        <th style="width:26%;">物理含义</th>
+        <th style="width:50%;">格式要求与说明</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="mono">nzyear, nzjday, nzhour, nzmin, nzsec, nzmsec</td>
+        <td>参考时间（发震时刻）</td>
+        <td>由 <code>sac_origin_headers(origin)</code> 自动写入，毫秒四舍五入跨秒进位精确处理。</td>
+      </tr>
+      <tr>
+        <td class="mono">o, b, e</td>
+        <td>发震偏移（0.0 s）、起止时间</td>
+        <td>波形须完整覆盖理论 P 到时前 60 s 至到时后 85 s，确保 <code>SNR1</code> 与 <code>[-5, 85] s</code> RF 时窗无截断。</td>
+      </tr>
+      <tr>
+        <td class="mono">stla, stlo, stel</td>
+        <td>台站经纬度与高程</td>
+        <td>WGS84 十进制度与米，供 <code>rf.rfstats</code> 基于 <code>iasp91</code> 计算理论走时与射线参数。</td>
+      </tr>
+      <tr>
+        <td class="mono">evla, evlo, evdp, mag</td>
+        <td>震源位置与震级</td>
+        <td>震源深度单位为 km（传入 <code>rfstats</code> 时自动换算），震级写入元数据表。</td>
+      </tr>
+      <tr>
+        <td class="mono">gcarc, az, baz, lcalda</td>
+        <td>大圆震中距与方位角</td>
+        <td>反方位角 <code>baz</code>（自正北顺时针度量），远震距离默认筛选区间 <code>30°–90° ± 0.5°</code>。</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p>
+    波形清单文件（如 <code>example_data/data/waveform4rf_ULM.dat</code>）采用纯文本<strong>三行一组</strong>格式，每连续三行依次列出同一事件的 Z、N、E 分量 SAC 路径（相对 <code>--waveform-root</code> 或绝对路径），文件名遵循 <code>&lt;EVENT_ID&gt;.&lt;NET&gt;.&lt;STA&gt;.&lt;LOC&gt;.&lt;CHA&gt;.sac</code>：
+  </p>
+  <pre><code>ULM20230906234804/ULM20230906234804.CN.ULM.--.HHZ.sac
+ULM20230906234804/ULM20230906234804.CN.ULM.--.HHN.sac
+ULM20230906234804/ULM20230906234804.CN.ULM.--.HHE.sac</code></pre>
+  <p>
+    可选的标准地震目录表（<code>--canonical</code>，含 <code>event, time_utc, latitude, longitude, depth_km, mw, distance_deg, baz</code> 列）
+    用于以 <code>10<sup>−5</sup> s</code> 容差核验 SAC 发震时刻一致性，若存在偏差仅作诊断报告而不擅自篡改波形时间轴。
+  </p>
+
+  <h2>3.2 未归一化接收函数 HDF5（Schema 5.0）与元数据表</h2>
+  <p>
+    每种高斯宽度目录（<code>RF0.5/</code>、<code>RF1.0/</code>）按台站成对存储 <code>rf.&lt;STA&gt;.h5</code>（ObsPyH5 格式，兼容 <code>rf.read_rf</code> 与 <code>h5py</code>）
+    和 <code>info.&lt;STA&gt;.csv</code>。跨会话唯一定位一条接收函数记录的六元组主键为：
+  </p>
+  <pre><code>(version, network, station, location, event_id, band)   # 示例：("RF0.5", "CN", "ULM", "--", "ULM20230906234804", "HH")</code></pre>
+  <p>
+    每个 HDF5 数据集保存相对理论 <code>iasp91</code> P 到时 <code>[-5, 85] s</code> 的完整未归一化 Z/R/T 三分量波形，并在属性中完整持久化
+    <code>onset</code>、<code>delta</code>、<code>back_azimuth</code>、<code>slowness</code>、<code>distance</code>、
+    <code>snr1</code>、<code>snr2</code>、<code>epsilon_Z/R/T</code>、<code>F_Z/R/T</code>、<code>iterations_Z/R/T</code>、
+    <code>normalization="none"</code>、<code>schema_version="5.0"</code> 及源码/清单哈希 <code>provenance_id</code>。
+  </p>
+
+  <h2>3.3 可复现会话文件与九类导出审计文件</h2>
+  <p>
+    GUI4RFqc 强制隔离只读输入与用户输出，任何试图将 <code>session.json</code> 或导出文件写入 <code>RF0.5/</code> 或 <code>RF1.0/</code> 的操作均会被拦截。
+    全部输出产物说明见表 3.2：
+  </p>
+  <table class="data">
+    <thead>
+      <tr>
+        <th style="width:27%;">输出文件名</th>
+        <th style="width:15%;">生成模块</th>
+        <th style="width:58%;">内容结构与用途</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="mono">session.json</td>
+        <td>GUI / 导出</td>
+        <td>包含模式版本、所有输入 H5/CSV 的 SHA-256 指纹、可编辑参数、各 Stage 已保存规则、每道显式决策（<code>accepted</code>/<code>rejected</code>/<code>unreviewed</code>）及原因与时间戳、完整 Undo/Redo 历史与界面状态。</td>
+      </tr>
+      <tr>
+        <td class="mono">metrics.csv</td>
+        <td>导出 / CLI</td>
+        <td>合并版全量单道指标表，同时包含当前指标、审阅状态/原因/来源/覆盖标记，以及带 <code>baseline_</code> 前缀的初始基线指标。</td>
+      </tr>
+      <tr>
+        <td class="mono">groups.csv</td>
+        <td>导出 / CLI</td>
+        <td>按 <code>baseline</code> 与 <code>current</code> 双阶段汇总的分组表：箱边界、<code>n_total</code>、<code>n_active</code>、<code>n_excluded</code>、<code>group_status</code>、<code>group_warning</code>、<code>effective_n</code>、<code>converged</code>、<code>iterations</code>、<code>stack_delta</code>、<code>dt_s</code>。</td>
+      </tr>
+      <tr>
+        <td class="mono">membership.csv<br>failures.csv</td>
+        <td>导出 / CLI</td>
+        <td>单道分组归属表（含活跃标记与 <code>current_exclusion_reason</code>），以及汇总输入元数据中非 <code>ok</code> 失败记录的 <code>failures.csv</code>。</td>
+      </tr>
+      <tr>
+        <td class="mono">beams.npz<br>beams.json</td>
+        <td>导出 / CLI</td>
+        <td>压缩 NumPy 归档保存初始与当前各分组参考道的 <code>times</code>、<code>raw_beam</code>、<code>normalized_beam</code> 与 <code>weights</code>；配套 <code>beams.json</code> 记录前缀索引、<code>weight_ids</code> 与收敛统计。</td>
+      </tr>
+      <tr>
+        <td class="mono">params.json<br>summary.json</td>
+        <td>导出 / CLI</td>
+        <td><code>params.json</code> 保存基线/当前 QC 参数与机器可读 <code>metric_definitions</code>；<code>summary.json</code> 汇总输入 SHA-256 指纹、记录总数、决策分布与收敛统计。</td>
+      </tr>
+      <tr>
+        <td class="mono">accepted-rf.h5</td>
+        <td>GUI 导出</td>
+        <td>仅包含被显式标记为 <code>accepted</code> 的完整未归一化 Z/R/T 三分量（<code>[-5, 85] s</code>），按 <code>&lt;version&gt;/&lt;source_path&gt;</code> 保留全部 HDF5 科学属性。</td>
+      </tr>
+      <tr>
+        <td class="mono">*-norm.h5<br>*.manifest.csv<br>*.validation.json</td>
+        <td><code>gui4rfqc-normalize</code></td>
+        <td>质控后正向峰值归一化 HDF5、逐组除数与峰值时间清单 CSV，以及含源码 SHA-256 不变性与读回误差校验的 JSON 审计报告。</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ==================== 第 4 章 ==================== -->
+<section class="chapter" id="ch4">
+  <h1><span class="ch-num">4</span>信号处理流水线与数学公式参考</h1>
+
+  <h2>4.1 发震对齐重采样与反褶积前预处理</h2>
+  <p>
+    在计算接收函数之前，原始三分量 Z/N/E 地震图先执行去均值、去线性趋势、1% 余弦窗截断、去仪器响应至地面速度
+    （<code>pre_filt = (0.005, 0.01, 8.0, 9.5) Hz</code>，<code>water_level = 60 dB</code>），再由
+    <code>waveform_timing.resample_common_grid</code> 重采样至发震对齐的 20 Hz 共同时间网格：整数倍降采样使用零相位多相 FIR 滤波
+    （<code>scipy.signal.resample_poly</code>）；非整数倍或存在亚采样相移时先施加 <code>0.9 × f<sub>Nyq</sub></code> 抗混叠低通滤波，再采用窗控 Lanczos（<code>a = 20</code>）插值。
+  </p>
+  <p>
+    在 <code>run_sta_rf.py</code> 内部，每组三分量依次完成：（1）简单去趋势；（2）5% Hann 窗截断；（3）4 阶零相位 Butterworth 带通滤波，频带下限 <code>f<sub>min</sub> = 0.05 Hz</code>，上限按高斯因子自动设定为 <code>f<sub>max</sub> = 2 × a<sub>G</sub></code>（即 <code>RF0.5</code> 为 <code>0.05–1.0 Hz</code>，<code>RF1.0</code> 为 <code>0.05–2.0 Hz</code>）；（4）沿理论反方位角旋转 <code>NE → RT</code>；（5）调用 <code>iasp91</code> 全球速度模型计算理论 P 到时与射线参数。<strong>本流程在反褶积前不设硬性 SNR 阈值剔除</strong>，确保所有事件透明进入 GUI 接受分阶段审查。
+  </p>
+
+  <h2>4.2 迭代反褶积残差诊断（&epsilon;、<em>F</em>）与反褶积前信噪比</h2>
+  <p>
+    采用 Ligorria &amp; Ammon (1999) 时域迭代反褶积（<code>rf.deconvolve.deconv_iterative</code>），以垂向分量 <em>u<sub>Z</sub></em> 作为震源子波在相对 P 到时 <code>[-5, 85] s</code> 时窗内对 Z/R/T 进行反褶积，固定参数 <code>itmax = 400</code>、<code>minderr = 0.001</code>、<code>mute_shift = True</code>、<code>tshift = 5.0 s</code>、<code>normalize = None</code>。设观测滤波径向波形为 <em>u<sub>R</sub></em>，由迭代径向接收函数与 <em>u<sub>Z</sub></em> 褶积重构的波形为 <em>û<sub>R</sub></em>，则最终残差平方能量比 &epsilon; 与互补拟合度 <em>F</em> 定义为：
+  </p>
+  <div class="formula">
+    <div class="eq-row">
+      <span>
+        &epsilon; = <span class="frac"><span>‖<span class="math-var">u</span><sub>R</sub> &minus; <span class="math-var">û</span><sub>R</sub>‖<sub>2</sub><sup>2</sup></span><span>‖<span class="math-var">u</span><sub>R</sub>‖<sub>2</sub><sup>2</sup></span></span>,
+        &nbsp;&nbsp;&nbsp;&nbsp;
+        <span class="math-var">F</span> = 1 &minus; &epsilon; &nbsp;&isin; [0, 1]
+      </span>
+      <span class="eq-num">(4.1)</span>
+    </div>
+  </div>
+  <p>
+    程序从迭代残差历史 <code>history[iterations &minus; 1]</code> 直接提取 &epsilon;（<code>deconv_diagnostics.py</code>）。<em>F</em> 越接近 1 说明波形拟合越优，并在后续 <code>RFQI</code> 计算中替代 Yang et al. (2016) 广义迭代反褶积中的 <code>DSI</code>。
+  </p>
+  <p>
+    在反褶积之前的带通滤波径向分量 <em>u<sub>R</sub></em>(<em>t</em>) 上，按振幅均方根比（RMS ratio，系数为 <strong>10</strong>）定义两类信噪比：
+  </p>
+  <div class="formula">
+    <div class="eq-row">
+      <span>
+        SNR = 10 log<sub>10</sub>
+        <span class="frac"><span>RMS(<span class="math-var">u</span><sub>R</sub>, <span class="math-var">W</span><sub>sig</sub>)</span><span>RMS(<span class="math-var">u</span><sub>R</sub>, <span class="math-var">W</span><sub>noise</sub>)</span></span>
+        &nbsp;[dB],
+        &nbsp;&nbsp;
+        RMS(<span class="math-var">x</span>) = &radic;<span style="display:inline-block; border-top:0.75pt solid #162633; padding:1pt 3pt 0 2pt; line-height:1.15;">(1/<span class="math-var">N</span>)&thinsp;&sum;<span class="math-var">x</span><sub>k</sub><sup>2</sup></span>
+      </span>
+      <span class="eq-num">(4.2)</span>
+    </div>
+  </div>
+  <ul>
+    <li><strong><code>SNR1</code>（宽时窗 P 波列信噪比）：</strong> 信号窗 <code>[0, 50) s</code>，噪声窗 <code>[-60, -10) s</code>。</li>
+    <li><strong><code>SNR2</code>（近 P 初动信噪比）：</strong> 信号窗 <code>[0, 10) s</code>，噪声窗 <code>[-11, -1) s</code>。</li>
+  </ul>
+
+  <h2>4.3 单道振幅与形态畸变检测（PKA、AKA、Type 4 / 5 / 6）</h2>
+  <p>
+    单道指标在可配置聚焦时窗 <code>focus_window</code>（默认闭区间 <code>[-2.0, 10.0] s</code>）的原始径向接收函数采样点 <em>r</em>(<em>t</em>) 上计算：
+  </p>
+  <div class="formula">
+    <div class="eq-row">
+      <span>
+        PKA = max<sub><span class="math-var">t</span> &isin; [t<sub>0</sub>, t<sub>1</sub>]</sub> |<span class="math-var">r</span>(<span class="math-var">t</span>)|,
+        &nbsp;&nbsp;&nbsp;&nbsp;
+        AKA = <span class="frac"><span>1</span><span><span class="math-var">N</span></span></span> &sum;<sub><span class="math-var">t</span> &isin; [t<sub>0</sub>, t<sub>1</sub>]</sub> |<span class="math-var">r</span>(<span class="math-var">t</span>)|
+      </span>
+      <span class="eq-num">(4.3)</span>
+    </div>
+  </div>
+  <p>
+    第 2 阶段（<em>Trace</em>）依照 Yang et al. (2016) 实现三类形态异常检测，并同步给出布尔标志与连续诊断量：
+  </p>
+  <div class="formula">
+    <div class="eq-row">
+      <span><strong>Type 4（初动为负）：</strong>&nbsp; <span class="math-var">p</span><sub>4</sub> = max<sub><span class="math-var">t</span> &isin; [&minus;2, 5]</sub> <span class="math-var">r</span>(<span class="math-var">t</span>)，命中条件 <span class="math-var">p</span><sub>4</sub> &le; 0</span>
+      <span class="eq-num">(4.4)</span>
+    </div>
+    <div class="eq-row">
+      <span>
+        <strong>Type 5（尾部震幅过大）：</strong>&nbsp;
+        <span class="math-var">A</span><sub>ref</sub> = max<sub><span class="math-var">t</span> &isin; [0, 5)</sub> |<span class="math-var">r</span>(<span class="math-var">t</span>)|，
+        <span class="math-var">A</span><sub>coda</sub> = max<sub><span class="math-var">t</span> &isin; [5, 10]</sub> |<span class="math-var">r</span>(<span class="math-var">t</span>)|，
+        &Delta;<span class="math-var">A</span><sub>5</sub> = <span class="frac"><span><span class="math-var">A</span><sub>coda</sub> &minus; <span class="math-var">A</span><sub>ref</sub></span><span>PKA</span></span>，命中条件 &Delta;<span class="math-var">A</span><sub>5</sub> &gt; 0
+      </span>
+      <span class="eq-num">(4.5)</span>
+    </div>
+    <div class="eq-row">
+      <span>
+        <strong>Type 6（长周期基线漂移）：</strong>&nbsp; 在 [<span class="math-var">a</span>, <span class="math-var">b</span>] = [2, 10] s 内扫描是否存在完整闭窗口 [<span class="math-var">s</span>, <span class="math-var">s</span> + 5.0] s 不含任何零点或过零点
+      </span>
+      <span class="eq-num">(4.6)</span>
+    </div>
+  </div>
+  <p>
+    其中 <strong>Type 5</strong> 刻意将参考窗设为半开区间 <code>[0, 5) s</code>、尾波窗设为闭区间 <code>[5, 10] s</code>，避免 <code>t = 5.0 s</code> 采样点归属二义性；
+    <strong>Type 6</strong> 同时识别幅值零点（<code>|r(t)| &le; 10<sup>&minus;12</sup> × PKA</code>）与相邻样点间的线性插值精确过零时刻，输出最长无过零持续时长 <code>type6_longest_s</code> 与命中完整窗口数 <code>type6_windows</code>。
+  </p>
+
+  <h2>4.4 五维分箱策略与组状态分级</h2>
+  <p>
+    为避免方位各向异性、倾斜界面或射线参数走时差干扰组内波形一致性评估，每条接收函数按五元组键进行严格分箱：
+  </p>
+  <div class="formula">
+    <div class="eq-row">
+      <span>
+        group = (version, station, year<sub>UTC</sub>, &lfloor;(BAZ mod 360°) / &Delta;BAZ&rfloor;, &lfloor;<span class="math-var">p</span> / &Delta;<span class="math-var">p</span>&rfloor;)
+      </span>
+      <span class="eq-num">(4.7)</span>
+    </div>
+  </div>
+  <p>
+    默认箱宽 <code>&Delta;BAZ = 45°</code>（须整除 360°）与 <code>&Delta;p = 0.01 s/km</code>。依据聚焦时窗完整的活跃道数 <em>n</em><sub>active</sub>，分组状态自动分为三级：
+  </p>
+  <ul>
+    <li><strong><code>too_few</code>（<em>n</em><sub>active</sub> &lt; 3）：</strong> 不计算稳健参考道，<code>SW</code>/<code>COR</code>/<code>RFQI</code> 置为 <code>NaN</code>。</li>
+    <li><strong><code>low_sample</code>（3 &le; <em>n</em><sub>active</sub> &le; 5）：</strong> 计算参考道但在界面提示小样本警告，建议结合单道目视检查。</li>
+    <li><strong><code>ready</code>（<em>n</em><sub>active</sub> &ge; 6）：</strong> 具备充分统计样本量，适合执行 <code>RobustSNR</code> 叠加与多轮 <code>Iterate Stat</code>。</li>
+  </ul>
+
+  <h2>4.5 SEISPP <code>RobustSNR</code> 稳健迭代叠加与组统计指标</h2>
+  <p>
+    在每个可用分组内，将所有活跃径向道插值至聚焦时窗内的统一相对 P 时间网格得到向量 <strong>d</strong><sub><em>i</em></sub>（<em>i</em> = 1, …, <em>m</em>）。
+    按照 Pavlis &amp; Vernon (2010)（<code>power = 1</code>），以逐点中位数归一化至单位 L<sub>2</sub> 范数作为初始参考道 <strong>b</strong><sup>(0)</sup>，每轮迭代（上限 50 次）按式 (4.8)–(4.9) 更新：
+  </p>
+  <div class="formula">
+    <div class="eq-row">
+      <span>
+        <span class="math-var">a</span><sub>i</sub> = |&langle;<strong>d</strong><sub>i</sub>, <strong>b</strong>&rangle;|, &nbsp;&nbsp;
+        <strong>r</strong><sub>i</sub> = <strong>d</strong><sub>i</sub> &minus; <span class="math-var">a</span><sub>i</sub><strong>b</strong>, &nbsp;&nbsp;
+        <span class="math-var">w</span><sub>i</sub> = <span class="frac"><span><span class="math-var">a</span><sub>i</sub></span><span>max(‖<strong>d</strong><sub>i</sub>‖<sub>2</sub> ‖<strong>r</strong><sub>i</sub>‖<sub>2</sub>, &tau;<sub>w</sub>)</span></span>
+        &nbsp; (&tau;<sub>w</sub> = 10<sup>&minus;5</sup>)
+      </span>
+      <span class="eq-num">(4.8)</span>
+    </div>
+    <div class="eq-row">
+      <span>
+        <strong>b</strong><sub>raw</sub> = <span class="frac"><span>&sum; <span class="math-var">w</span><sub>i</sub><strong>d</strong><sub>i</sub></span><span>&sum; <span class="math-var">w</span><sub>i</sub></span></span>, &nbsp;&nbsp;
+        <strong>b</strong><sub>new</sub> = <span class="frac"><span>&sum; <span class="math-var">w</span><sub>i</sub><strong>d</strong><sub>i</sub></span><span>‖&sum; <span class="math-var">w</span><sub>i</sub><strong>d</strong><sub>i</sub>‖<sub>2</sub></span></span>, &nbsp;&nbsp;
+        <span class="math-var">n</span><sub>eff</sub> = <span class="frac"><span>(&sum; <span class="math-var">w</span><sub>i</sub>)<sup>2</sup></span><span>&sum; <span class="math-var">w</span><sub>i</sub><sup>2</sup></span></span>
+      </span>
+      <span class="eq-num">(4.9)</span>
+    </div>
+  </div>
+  <p>
+    当 <code>iter &ge; 3</code> 且 <code>mean(|<strong>b</strong><sub>new</sub> &minus; <strong>b</strong>|) &le; 10<sup>&minus;6</sup></code> 时停止迭代。由收敛权重 <em>w<sub>i</sub></em>（<code>SW_raw</code>）和原始振幅参考道 <strong>b</strong><sub>raw</sub> 计算归一化叠加权重 <code>SW</code>、有符号去均值零延迟 Pearson 相关系数 <code>COR</code> 以及综合质量指数 <code>RFQI</code>：
+  </p>
+  <div class="formula">
+    <div class="eq-row">
+      <span>
+        SW<sub>i</sub> = <span class="frac"><span><span class="math-var">w</span><sub>i</sub></span><span>max<sub>j</sub> <span class="math-var">w</span><sub>j</sub></span></span>, &nbsp;&nbsp;
+        COR<sub>i</sub> = <span class="frac"><span>&langle;<strong>d</strong><sub>i</sub> &minus; <span style="text-decoration:overline;">d</span><sub>i</sub>, <strong>b</strong><sub>raw</sub> &minus; <span style="text-decoration:overline;">b</span><sub>raw</sub>&rangle;</span><span>‖<strong>d</strong><sub>i</sub> &minus; <span style="text-decoration:overline;">d</span><sub>i</sub>‖<sub>2</sub> ‖<strong>b</strong><sub>raw</sub> &minus; <span style="text-decoration:overline;">b</span><sub>raw</sub>‖<sub>2</sub></span></span> &isin; [&minus;1, 1]
+      </span>
+      <span class="eq-num">(4.10)</span>
+    </div>
+    <div class="eq-row">
+      <span>
+        RFQI<sub>raw, i</sub> =
+        { (SW<sub>i</sub> + COR<sub>i</sub> + <span class="math-var">F</span><sub>i</sub>) / 3 &nbsp;若三者均 &gt; 10<sup>&minus;12</sup>；&nbsp; 0 &nbsp;若均有限且任一项 &le; 10<sup>&minus;12</sup> }
+      </span>
+      <span class="eq-num">(4.11a)</span>
+    </div>
+    <div class="eq-row">
+      <span>
+        RFQI<sub>i</sub> = <span class="frac"><span>RFQI<sub>raw, i</sub></span><span>max<sub>j</sub> RFQI<sub>raw, j</sub></span></span>
+        &nbsp;（若组内有限值全为 0 则置 0）
+      </span>
+      <span class="eq-num">(4.11b)</span>
+    </div>
+  </div>
+  <p>
+    式 (4.10) 刻意保留负相关值，以便极性反转道在散点图中直观暴露；同时式 (4.11) 在任一子指标不大于 <code>10<sup>&minus;12</sup></code> 时强制将 <code>RFQI</code> 置零，防止反相关道因 <em>F</em> 较高而获得虚高综合评分。
+  </p>
+
+  <h2>4.6 道集显示增益标定与质控后正向峰值归一化</h2>
+  <p>
+    为避免弱噪声道被逐道拉大而造成误判，同一页道集始终采用共享显示增益。在默认 <code>auto</code> 模式下，按组内正 <code>PKA</code> 值的 90% 分位数稳健标定：
+  </p>
+  <div class="formula">
+    <div class="eq-row">
+      <span><span class="math-var">G</span><sub>auto</sub> = <span class="frac"><span>0.43</span><span>Q<sub>90</sub>({PKA<sub>i</sub> &gt; 0})</span></span> &nbsp; [行高 / RF 振幅单位]</span>
+      <span class="eq-num">(4.12)</span>
+    </div>
+  </div>
+  <p>
+    质控结束并导出 <code>accepted-rf.h5</code> 后，由独立工具 <code>gui4rfqc-normalize</code> 执行 <strong><code>R_positive_peak_P_window_v2</code></strong>：在相对 P 到时的闭区间 <code>[-0.5, +1.5] s</code> 内提取径向分量的有符号正向最大值 <em>c</em>，并用同一正除数 <em>c</em> 同时归一化该事件的 Z、R、T 三分量（严格保持三分量相对振幅比）：
+  </p>
+  <div class="formula">
+    <div class="eq-row">
+      <span>
+        <span class="math-var">c</span> = max<sub><span class="math-var">t</span> &isin; [&minus;0.5, +1.5]</sub> <span class="math-var">R</span>(<span class="math-var">t</span>) &gt; 0,
+        &nbsp;&nbsp;&nbsp;&nbsp;
+        (<span class="math-var">Z</span>', <span class="math-var">R</span>', <span class="math-var">T</span>') = (<span class="math-var">Z</span>/<span class="math-var">c</span>, <span class="math-var">R</span>/<span class="math-var">c</span>, <span class="math-var">T</span>/<span class="math-var">c</span>)
+      </span>
+      <span class="eq-num">(4.13)</span>
+    </div>
+  </div>
+  <p>
+    若任一接受道在 <code>[-0.5, +1.5] s</code> 内不存在正向峰值（<em>c</em> &le; 10<sup>&minus;12</sup>）或时窗不完整，程序立即报错终止而绝不静默翻转极性；写入完成后自动执行独立读回校验并输出 <code>.validation.json</code> 与 <code>.manifest.csv</code>。
+  </p>
+</section>
+
+<!-- ==================== 第 5 章 ==================== -->
+<section class="chapter" id="ch5">
+  <h1><span class="ch-num">5</span>图形界面（GUI）交互操作手册</h1>
+
+  <h2>5.1 主窗口功能分区详解</h2>
+  <p>
+    GUI4RFqc 主窗口采用六分区紧凑布局（图 5.1）。左侧道集绘图区与右侧可排序道表保持严格的逐行一一对应：点击任一波形行或表格行，两侧立即同步以浅蓝色横带高亮联动。
+  </p>
+  <figure>
+    <img src="figures/ui_layout_zh.svg" alt="GUI4RFqc 主窗口功能分区示意图">
+    <figcaption><strong>图 5.1.</strong> GUI4RFqc 主窗口六大功能区标注：（1）顶部系统菜单栏；（2）五维分箱导航与 Display/References 控制条；（3）分阶段质控控制栏；（4）同步道集、指标散点列与底部实时参考道绘图区；（5）带复选框的可排序道表与操作/弹窗按钮组；（6）翻页、显示增益、Undo/Redo 与排序截断底栏。</figcaption>
+  </figure>
+
+  <h2>5.2 五维分箱切换、视图筛选与道集显示</h2>
+  <p>
+    分区 2 提供 <strong>Gaussian</strong>（<span class="kbd">G</span>）、<strong>Station</strong>（<span class="kbd">S</span>）、<strong>Year</strong>（<span class="kbd">T</span>）、<strong>BAZ</strong>（<span class="kbd">B</span>）与 <strong>p (s/km)</strong>（<span class="kbd">P</span>）五级联下拉框，自动过滤空箱并在切换上游维度时级联刷新下游可选范围；右上角摘要栏实时给出组内总道数 <code>N</code>、活跃道数 <code>Live</code>、有效叠加数 <code>n_eff</code> 以及迭代收敛次数。
+  </p>
+  <p>
+    通过 <em>Display</em> 下拉框可在两种道集视图之间即时切换：
+  </p>
+  <ul>
+    <li><strong><code>RF R</code> 模式（图 5.2）：</strong> 展示蓝正红负填充的径向接收函数道集、右侧随 <em>Stage</em> 动态切换的指标散点列，以及底部实时 <code>RobustSNR</code> 径向参考道。</li>
+    <li><strong><code>RF ZRT</code> 模式（图 5.3）：</strong> 在共享显示增益下并排展示 Z、R、T 三分量道集；底部 Z/R/T 三分量参考道基于当前组活跃径向道的 <code>RobustSNR</code> 权重在共同网格上同步加权叠加生成。</li>
+  </ul>
+  <figure>
+    <img src="figures/gather_r.png" alt="CN.ULM RF R 道集实机截图">
+    <figcaption><strong>图 5.2.</strong> <code>CN.ULM</code> 旗舰组（<code>RF0.5 · 2023 · BAZ 135–180° · p 0.04–0.05 s/km</code>，12 道）在 <code>Decon</code> 阶段的实机 <code>RF R</code> 道集。第 9 行（<code>ULM20230906234804</code>，<code>SNR1 = 9.46 dB</code>，<code>F = 0.989</code>）以浅蓝高亮；可见 4.1 s 处高度一致的莫霍面 Ps 震相，以及第 3 行（<code>ULM20230321173813</code>）明显的初动反极性异常道。</figcaption>
+  </figure>
+  <figure>
+    <img src="figures/gather_zrt.png" alt="CN.ULM RF ZRT 三分量道集实机截图">
+    <figcaption><strong>图 5.3.</strong> 同一 <code>CN.ULM</code> 分组的 <code>RF ZRT</code> 三分量道集。优质道在 Z 分量呈尖锐零时刻脉冲、R 分量呈清晰 4.1 s 莫霍面转换波、T 分量接近平直；而第 3 行异常道在 T 分量 0 s 处伴随显著负向畸变能量。</figcaption>
+  </figure>
+
+  <h2>5.3 分阶段规则编辑、自动高亮预览与 <code>Iterate Stat</code></h2>
+  <p>
+    分区 3 管理当前质控阶段（<code>Decon</code> / <code>Trace</code> / <code>Stat</code>）、规则作用域（<code>Group</code> 仅当前组或 <code>All</code> 全部组）与道表视图（<code>All</code> / <code>Live</code> / <code>Unreviewed</code> / <code>Excluded</code>）。点击 <em>Rules…</em> 打开对应阶段的规则编辑器（图 5.4）：勾选某指标即启用区间过滤，留空 <em>Minimum</em> 或 <em>Maximum</em> 表示该侧不设限。
+  </p>
+  <figure class="narrow">
+    <img src="figures/rules_dialog.svg" alt="Decon 阶段规则编辑器示意">
+    <figcaption><strong>图 5.4.</strong> 阶段专属 <code>Rules…</code> 规则编辑弹窗（以 <code>Decon</code> 为例）。点击 <em>Done</em> 保存规则后立即触发浅黄色自动预览，绝不在确认前擅自修改决策状态。</figcaption>
+  </figure>
+  <p>
+    只要当前 Stage 存在已启用的有效规则，程序便自动计算无损<strong>自动预览（Auto-preview）</strong>：在道集与表格中同步以浅黄色横带标出所有命中的活跃未审阅道（图 5.5），并在底栏汇报当前作用域的命中总数。点击 <em>Apply preview</em> 或按 <span class="kbd">A</span>，即以单条可撤销批处理事务提交这些剔除操作；已被手动标为 <code>accepted</code> 的道默认受到保护，不会被规则批量覆盖。
+  </p>
+  <figure>
+    <img src="figures/gather_preview.png" alt="CN.ULM 自动预览浅黄高亮截图">
+    <figcaption><strong>图 5.5.</strong> 在 <code>CN.ULM</code> 上启用 <code>SNR1</code> 下限规则后的实时自动预览效果：命中道集与指标散点同步高亮为浅黄色，当前聚焦选中的第 9 行保持浅蓝高亮。</figcaption>
+  </figure>
+  <p>
+    将 <em>Stage</em> 切换为 <code>Stat</code> 后，右侧散点列切换为 <code>SW</code>、<code>COR</code> 与 <code>RFQI</code>（图 5.6）。点击 <em>Iterate Stat</em> 可执行组内统计迭代：应用当前 <code>Stat</code> 规则剔除低质量道后，立即基于剩余活跃道重算 <code>RobustSNR</code> 参考道并刷新三项统计指标。
+  </p>
+  <figure>
+    <img src="figures/gather_stat.png" alt="CN.ULM Stat 阶段道集截图">
+    <figcaption><strong>图 5.6.</strong> <code>CN.ULM</code> 在 <code>Stat</code> 阶段的实机道集与 <code>SW</code>/<code>COR</code>/<code>RFQI</code> 散点分布。第 3 行反极性异常道自动坍缩至 <code>SW ≈ 0.02</code>、<code>COR = −0.41</code>、<code>RFQI = 0.00</code>，与其余 11 条高一致性道清晰分离。</figcaption>
+  </figure>
+
+  <h2>5.4 参考道对比、单道详情、多高斯对比与原始事件波形</h2>
+  <p>
+    主窗口配备四个非模态（Modeless）深度诊断弹窗，可在不打断主窗口操作的前提下并行打开，按 <span class="kbd">Q</span> 随时关闭当前聚焦弹窗：
+  </p>
+  <ul>
+    <li><strong>组参考道对比（<em>References</em> 按钮，图 5.7）：</strong> 在同一坐标轴叠加对比 <em>Initial</em>（虚线）与 <em>Live</em>（实心填充）的原始振幅参考道与单位范数参考道，直观检验剔除异常道后堆叠稳定性。</li>
+    <li><strong>单道详情（<span class="kbd">D</span>，图 5.8）：</strong> 双标签页窗口，<em>Waveforms</em> 页并列展示 <code>[-5, 85] s</code> 全时窗 Z/R/T 接收函数、反褶积前滤波 Z/R/T 波形以及带 <code>SNR1</code>/<code>SNR2</code> 阴影与斜线窗口标注的滤波 R 分量；<em>Metadata and diagnostics</em> 页列出所有指标的当前值/初始值对照与完整 HDF5 头段元数据。</li>
+    <li><strong>多高斯对比（<span class="kbd">C</span>，图 5.9）：</strong> 将同一台站–事件的 <code>RF0.5</code> 与 <code>RF1.0</code> 三分量未归一化接收函数按分量统一纵轴尺度并排对比，便于甄别高频振铃与壳内多次波（PpPs、PsPs+PpSs）。</li>
+    <li><strong>事件原始波形（<span class="kbd">E</span>，图 5.10）：</strong> 在 <code>[-60, 85] s</code> 窗口对比去仪器响应 SAC Z/N/E 与反褶积前旋转 Z/R/T 波形，支持切换去趋势方式（<em>Linear detrend</em> / <em>Demean</em> / <em>Unprocessed</em>）、缩放模式（<em>Per panel</em> / <em>Shared</em>）及多台站浏览布局（<em>Overview</em> / <em>Compact</em> / <em>Comfortable</em>）。</li>
+  </ul>
+
+  <figure class="narrow">
+    <img src="figures/references.png" alt="组参考道 Initial vs Live 对比图">
+    <figcaption><strong>图 5.7.</strong> 剔除第 3 行异常道后的 <em>Group references</em> 弹窗对比。由于 SEISPP <code>RobustSNR</code> 算法本身已对第 3 行赋予极低权重（<code>SW ≈ 0.017</code>），剔除前后 Initial（虚线）与 Live（实心）参考道高度重合，验证了稳健加权对离群值的天然抗干扰能力。</figcaption>
+  </figure>
+
+  <figure>
+    <img src="figures/details.png" alt="单道 Details 诊断弹窗图">
+    <figcaption><strong>图 5.8.</strong> 高信噪比代表事件 <code>ULM20230906234804</code>（<code>RF0.5</code>）的 <em>Details</em> 弹窗：左侧为完整 <code>[-5, 85] s</code> Z/R/T 接收函数，右侧为反褶积前滤波 Z/R/T 波形，左下角以阴影与斜线清晰标示 <code>SNR1</code>（9.46 dB）与 <code>SNR2</code>（7.09 dB）计算时窗。</figcaption>
+  </figure>
+
+  <figure>
+    <img src="figures/compare.png" alt="RF0.5 与 RF1.0 并排对比弹窗图">
+    <figcaption><strong>图 5.9.</strong> 事件 <code>ULM20230906234804</code> 的 <em>Compare</em> 弹窗（左 <code>RF0.5</code>、右 <code>RF1.0</code>，按分量共享未归一化纵轴尺度）。可见在 <code>a = 1.0</code> 下莫霍面 Ps（~4.1 s）及壳内多次波 PpPs（~14.2 s）、PsPs+PpSs（~18.3 s）分辨率显著锐化。</figcaption>
+  </figure>
+
+  <figure>
+    <img src="figures/event_waveforms.png" alt="事件原始 SAC ZNE 与反褶积前 ZRT 波形弹窗图">
+    <figcaption><strong>图 5.10.</strong> 事件 <code>ULM20230906234804</code> 的 <em>Event waveforms</em> 弹窗：左侧为去线性趋势后的校正 SAC Z/N/E 波形，右侧为带通滤波并旋转后的反褶积前 Z/R/T 波形。</figcaption>
+  </figure>
+
+  <h2>5.5 批量勾选、<code>Cutoff from selection…</code>、撤销/重做与安全导出</h2>
+  <ul>
+    <li><strong>单道与复选框批处理：</strong> 点击行或按 <span class="kbd">↑</span>/<span class="kbd">↓</span> 移动焦点，按 <span class="kbd">Y</span> 接受（<code>accepted</code>）、<span class="kbd">N</span> 剔除（<code>rejected</code>）或点击 <em>Restore</em> 恢复为 <code>unreviewed</code>。点击表格最左侧 <code>✓</code> 列（或点击 <em>Select page (N)</em>）勾选多行后，<em>Accept</em> / <em>Reject</em> / <em>Restore</em> 将对所有勾选道原子化批量执行。</li>
+    <li><strong>排序视觉截断（<code>Cutoff from selection…</code>，<span class="kbd">O</span>）：</strong> 点击表头按任意指标（如 <code>RFQI</code> 或 <code>SNR1</code>）排序，在道集中目视找到质量分界道并高亮选中，按 <span class="kbd">O</span> 即可选择剔除当前排序中位于选中道之前或之后的所有活跃道（可选是否包含当前选中道），显著提高大台阵质控效率。</li>
+    <li><strong>可编辑时窗与箱宽（<em>Windows…</em>）：</strong> 支持在线调整 <code>focus_window</code>、Type 4/5/6 时窗、<code>type6_duration_s</code> 及 BAZ/慢度箱宽，输入经严格合法性校验后自动重算指标，且支持一键撤销。</li>
+    <li><strong>撤销/重做与产物导出：</strong> 按 <span class="kbd">J</span> 撤销、<span class="kbd">U</span> 重做；通过 <em>File → Save session</em>（<span class="kbd">Ctrl/Cmd+S</span>）、<em>File → Export figure…</em>、<em>File → Export tables &amp; beams…</em> 与 <em>File → Export accepted H5…</em> 输出全部科研存档文件。</li>
+  </ul>
+</section>
+
+<!-- ==================== 第 6 章 ==================== -->
+<section class="chapter" id="ch6">
+  <h1><span class="ch-num">6</span>命令行工具参考手册</h1>
+  <p>
+    安装 GUI4RFqc 后系统自动注册五个标准命令行入口（均等价支持 <code>python -m &lt;模块名&gt;</code> 调用），另附公开测试集重建脚本：
+  </p>
+
+  <div class="cmd-card">
+    <div class="cmd-head">
+      <span class="cmd-name">gui4rfqc</span>
+      <span class="cmd-role">启动交互式桌面质控 GUI（<code>python -m gui4rfqc</code>）</span>
+    </div>
+    <div class="cmd-body">
+      <p><strong>语法：</strong> <code>gui4rfqc [--root DIR] [--version {RF0.5,RF1.0} ...] [--stations STA ...] [--manifest FILE] [--waveform-root DIR] [--canonical CSV] [--session JSON] [--page-size N] [--selftest]</code></p>
+      <p><strong>核心参数：</strong> <code>--root</code> 默认指向内置 <code>example_data/</code>；<code>--version</code> 可重复指定高斯宽度；<code>--session</code> 指定会话文件路径（须位于 <code>RF0.5/</code>、<code>RF1.0/</code> 目录之外）；<code>--selftest</code> 自动完成一页渲染与控件校验后以退出码 0 结束。</p>
+      <p><strong>启动脚本：</strong> <code>./scripts/run_gui.sh [参数...]</code> 自动检索带 Tk 与完整科学库的 Python 环境，亦可通过环境变量 <code>GUI4RFQC_PYTHON</code> 显式指定解释器。</p>
+    </div>
+  </div>
+
+  <div class="cmd-card">
+    <div class="cmd-head">
+      <span class="cmd-name">gui4rfqc-cli</span>
+      <span class="cmd-role">无界面导出初始指标、分组表与参考道（<code>python -m gui4rfqc.cli</code>）</span>
+    </div>
+    <div class="cmd-body">
+      <p><strong>语法：</strong> <code>gui4rfqc-cli --root DIR --output DIR [--versions RF0.5 RF1.0] [--stations STA ...]</code></p>
+      <p><strong>功能：</strong> 无需图形显示即可在服务器或批处理脚本中读取只读 RF 归档，计算全量初始 Decon/Trace/Stat 指标与 <code>RobustSNR</code> 参考道，将九类审计文件输出至 <code>--output</code> 并打印收敛与有效道数摘要。</p>
+    </div>
+  </div>
+
+  <div class="cmd-card">
+    <div class="cmd-head">
+      <span class="cmd-name">gui4rfqc-batch</span>
+      <span class="cmd-role">多进程多高斯批量计算接收函数（<code>python -m gui4rfqc.pipeline.run_rf_batch</code>）</span>
+    </div>
+    <div class="cmd-body">
+      <p><strong>语法：</strong> <code>gui4rfqc-batch [--manifest FILE] [--waveform-root DIR] [--output-root DIR] [--gauss 0.5 1.0] [--workers N] [--stations STA ...] [--events EID ...] [--limit-events N] [--canonical CSV] [--progress-every N]</code></p>
+      <p><strong>功能：</strong> 按台站 × 高斯宽度并行调度计算（自动锁定每个子进程 BLAS 单线程避免线程争用），生成 <code>RF0.5/</code>、<code>RF1.0/</code> 目录及运行配置/进度/汇总记录。</p>
+    </div>
+  </div>
+
+  <div class="cmd-card">
+    <div class="cmd-head">
+      <span class="cmd-name">gui4rfqc-rf</span>
+      <span class="cmd-role">单高斯宽度单站/多站接收函数计算（<code>python -m gui4rfqc.pipeline.run_sta_rf</code>）</span>
+    </div>
+    <div class="cmd-body">
+      <p><strong>语法：</strong> <code>gui4rfqc-rf [--stations STA ...] [--data-dir DIR] [--waveform-root DIR] [--output-dir DIR] [--gauss 0.5] [--freqmin 0.05] [--freqmax 1.0] [--stime -5.0] [--etime 85.0] [--canonical CSV]</code></p>
+      <p><strong>功能：</strong> 读取各台站三行波形清单 <code>waveform4rf_&lt;STA&gt;.dat</code>，输出 Schema 5.0 未归一化 <code>rf.&lt;STA&gt;.h5</code> 与含完整诊断列的 <code>info.&lt;STA&gt;.csv</code>。</p>
+    </div>
+  </div>
+
+  <div class="cmd-card">
+    <div class="cmd-head">
+      <span class="cmd-name">gui4rfqc-normalize</span>
+      <span class="cmd-role">质控后正向峰值归一化与读回审计（<code>python -m gui4rfqc.pipeline.normalize_accepted_rf</code>）</span>
+    </div>
+    <div class="cmd-body">
+      <p><strong>语法：</strong> <code>gui4rfqc-normalize (--input SRC.h5 --output DST.h5 | --directory DIR) [--window-start -0.5] [--window-end 1.5] [--minimum-factor 1e-12] [--exclude-identities JSON]</code></p>
+      <p><strong>功能：</strong> 对 GUI 导出的合并版 <code>accepted-rf.h5</code>（使用 <code>--input</code>/<code>--output</code>）或成对单版本 <code>accept_rf005.h5</code>/<code>accept_rf010.h5</code>（使用 <code>--directory</code>）执行 <code>R_positive_peak_P_window_v2</code>，同步输出 <code>.manifest.csv</code> 与 <code>.validation.json</code> 校验报告。</p>
+    </div>
+  </div>
+
+  <div class="cmd-card">
+    <div class="cmd-head">
+      <span class="cmd-name">scripts/prepare_ulm_demo.py</span>
+      <span class="cmd-role">从公开 FDSN 重建 <code>CN.ULM</code> 示例数据集</span>
+    </div>
+    <div class="cmd-body">
+      <p><strong>语法：</strong> <code>python scripts/prepare_ulm_demo.py [--output-root example_data] [--start 2023-01-01T00:00:00] [--end 2024-12-31T23:59:59] [--min-magnitude 5.6] [--channel-priority HH?,BH?] [--target-events 32]</code></p>
+      <p><strong>功能：</strong> 从 USGS FDSN 查询远震目录并从 EarthScope/IRIS FDSN 拉取 <code>CN.ULM</code> 公开波形，去仪器响应并重采样至 20 Hz 发震网格，最后调用 <code>run_rf_batch</code> 重建完整示例集。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 第 7 章 ==================== -->
+<section class="chapter" id="ch7">
+  <h1><span class="ch-num">7</span>端到端实战演练：CN.ULM 台站完整质控示范</h1>
+  <p>
+    本章以仓库内置的 <strong>CN.ULM</strong>（北美加拿大地盾苏必利尔省）真实数据为例，演示从加载、分阶段筛选、统计迭代到导出归一化的完整实操流程。
+    加载 62 条未归一化接收函数（<code>RF0.5</code> 与 <code>RF1.0</code> 各 31 条）后自动形成的全部 8 个五维分组见表 7.1：
+  </p>
+
+  <table class="data">
+    <thead>
+      <tr>
+        <th>高斯宽度</th>
+        <th>年份</th>
+        <th>BAZ 箱</th>
+        <th>慢度 p 箱 (s/km)</th>
+        <th class="num">道数 N</th>
+        <th>组状态</th>
+        <th class="num">初始 <em>n</em><sub>eff</sub></th>
+        <th class="num">迭代轮次</th>
+        <th>典型震源区与质控提示</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="hl-good">
+        <td class="mono">RF0.5</td><td class="num">2023</td><td>135–180°</td><td>0.04–0.05</td><td class="num">12</td>
+        <td><code>ready</code></td><td class="num">7.10</td><td class="num">6</td><td>南美俯冲带旗舰组（快速收敛）</td>
+      </tr>
+      <tr class="hl-good">
+        <td class="mono">RF0.5</td><td class="num">2024</td><td>135–180°</td><td>0.07–0.08</td><td class="num">11</td>
+        <td><code>ready</code></td><td class="num">7.89</td><td class="num">8</td><td>中美洲/加勒比海组（快速收敛）</td>
+      </tr>
+      <tr class="hl-warn">
+        <td class="mono">RF0.5</td><td class="num">2023</td><td>315–360°</td><td>0.05–0.06</td><td class="num">5</td>
+        <td><code>low_sample</code></td><td class="num">3.75</td><td class="num">40</td><td>千岛–日本弧小样本组（建议目视复核）</td>
+      </tr>
+      <tr class="hl-warn">
+        <td class="mono">RF0.5</td><td class="num">2023</td><td>0–45°</td><td>0.04–0.05</td><td class="num">3</td>
+        <td><code>low_sample</code></td><td class="num">1.00</td><td class="num">46</td><td>2023 土耳其地震序列（触发 <em>n</em><sub>eff</sub> &lt; 2 警告）</td>
+      </tr>
+      <tr class="hl-good">
+        <td class="mono">RF1.0</td><td class="num">2023</td><td>135–180°</td><td>0.04–0.05</td><td class="num">12</td>
+        <td><code>ready</code></td><td class="num">8.45</td><td class="num">7</td><td>南美俯冲带高频对应组</td>
+      </tr>
+      <tr class="hl-good">
+        <td class="mono">RF1.0</td><td class="num">2024</td><td>135–180°</td><td>0.07–0.08</td><td class="num">11</td>
+        <td><code>ready</code></td><td class="num">8.51</td><td class="num">6</td><td>中美洲高频对应组</td>
+      </tr>
+      <tr class="hl-warn">
+        <td class="mono">RF1.0</td><td class="num">2023</td><td>315–360°</td><td>0.05–0.06</td><td class="num">5</td>
+        <td><code>low_sample</code></td><td class="num">3.98</td><td class="num">16</td><td>千岛–日本弧高频小样本组</td>
+      </tr>
+      <tr class="hl-warn">
+        <td class="mono">RF1.0</td><td class="num">2023</td><td>0–45°</td><td>0.04–0.05</td><td class="num">3</td>
+        <td><code>low_sample</code></td><td class="num">1.00</td><td class="num">50</td><td>达迭代上限 50 轮，需人工检查单道</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>旗舰分组 <code>RF0.5 · ULM · 2023 · 135–180° · 0.04–0.05 s/km</code> 实操剖析</h2>
+  <p>
+    表 7.2 给出该组全部 12 条事件的初始实测指标，完整呈现了优质道、形态边缘道与噪声反极性异常道在三阶段指标下的区分特征：
+  </p>
+
+  <table class="data">
+    <thead>
+      <tr>
+        <th>事件编号 (Event ID)</th>
+        <th class="num">SNR1 (dB)</th>
+        <th class="num">SNR2 (dB)</th>
+        <th class="num">&epsilon;</th>
+        <th class="num"><em>F</em></th>
+        <th class="num">PKA</th>
+        <th>T4 / T5 / T6</th>
+        <th class="num">SW</th>
+        <th class="num">COR</th>
+        <th class="num">RFQI</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="hl-good"><td class="mono">ULM20230906234804</td><td class="num">9.46</td><td class="num">7.09</td><td class="num">0.011</td><td class="num">0.989</td><td class="num">0.410</td><td>Clear / Clear / Clear</td><td class="num">0.700</td><td class="num">0.991</td><td class="num">0.902</td></tr>
+      <tr class="hl-good"><td class="mono">ULM20230805072006</td><td class="num">5.57</td><td class="num">8.58</td><td class="num">0.023</td><td class="num">0.977</td><td class="num">0.371</td><td>Clear / Clear / Clear</td><td class="num">1.000</td><td class="num">0.995</td><td class="num">1.000</td></tr>
+      <tr class="hl-good"><td class="mono">ULM20231031123343</td><td class="num">5.15</td><td class="num">4.93</td><td class="num">0.074</td><td class="num">0.926</td><td class="num">0.468</td><td>Clear / Clear / Clear</td><td class="num">0.643</td><td class="num">0.991</td><td class="num">0.861</td></tr>
+      <tr class="hl-good"><td class="mono">ULM20230120220939</td><td class="num">4.68</td><td class="num">4.48</td><td class="num">0.074</td><td class="num">0.926</td><td class="num">0.343</td><td>Clear / Clear / Clear</td><td class="num">0.502</td><td class="num">0.973</td><td class="num">0.808</td></tr>
+      <tr class="hl-warn"><td class="mono">ULM20230124183658</td><td class="num">3.97</td><td class="num">6.45</td><td class="num">0.094</td><td class="num">0.906</td><td class="num">0.593</td><td>Clear / Clear / <strong>Hit</strong></td><td class="num">0.155</td><td class="num">0.934</td><td class="num">0.672</td></tr>
+      <tr><td class="mono">ULM20230322160034</td><td class="num">3.76</td><td class="num">3.46</td><td class="num">0.174</td><td class="num">0.826</td><td class="num">0.370</td><td>Clear / Clear / Clear</td><td class="num">0.304</td><td class="num">0.970</td><td class="num">0.707</td></tr>
+      <tr><td class="mono">ULM20230330173308</td><td class="num">3.42</td><td class="num">2.28</td><td class="num">0.051</td><td class="num">0.949</td><td class="num">0.465</td><td>Clear / Clear / Clear</td><td class="num">0.207</td><td class="num">0.939</td><td class="num">0.705</td></tr>
+      <tr><td class="mono">ULM20230709171133</td><td class="num">2.47</td><td class="num">1.66</td><td class="num">0.283</td><td class="num">0.717</td><td class="num">0.391</td><td>Clear / Clear / Clear</td><td class="num">0.276</td><td class="num">0.933</td><td class="num">0.648</td></tr>
+      <tr class="hl-warn"><td class="mono">ULM20230915180739</td><td class="num">0.88</td><td class="num">&minus;1.10</td><td class="num">0.277</td><td class="num">0.723</td><td class="num">0.344</td><td>Clear / Clear / Clear</td><td class="num">0.172</td><td class="num">0.867</td><td class="num">0.593</td></tr>
+      <tr class="hl-bad"><td class="mono">ULM20230823142243</td><td class="num">&minus;0.09</td><td class="num">2.16</td><td class="num">0.314</td><td class="num">0.686</td><td class="num">0.444</td><td>Clear / Clear / Clear</td><td class="num">0.092</td><td class="num">0.717</td><td class="num">0.503</td></tr>
+      <tr class="hl-bad"><td class="mono">ULM20231010001317</td><td class="num">&minus;1.37</td><td class="num">0.83</td><td class="num">0.442</td><td class="num">0.558</td><td class="num">0.336</td><td>Clear / Clear / Clear</td><td class="num">0.091</td><td class="num">0.713</td><td class="num">0.458</td></tr>
+      <tr class="hl-bad"><td class="mono">ULM20230321173813</td><td class="num">&minus;0.54</td><td class="num">&minus;1.42</td><td class="num">0.485</td><td class="num">0.515</td><td class="num">0.437</td><td>Clear / Clear / Clear</td><td class="num">0.017</td><td class="num">&minus;0.414</td><td class="num">0.000</td></tr>
+    </tbody>
+  </table>
+
+  <ol>
+    <li><strong>阶段 1（Decon）：</strong> 在 <em>Rules…</em> 中启用 <code>SNR1 &ge; 1.0 dB</code> 与 <code>F &ge; 0.70</code>。自动预览立即将 3 条低信噪比噪声道（<code>ULM20230321173813</code>、<code>ULM20231010001317</code>、<code>ULM20230823142243</code>）及边缘道 <code>ULM20230915180739</code> 标黄；对 <code>ULM20230321173813</code> 按 <span class="kbd">D</span> 确认其反褶积前 R 分量信噪比极低且 0 s 处呈负向初动后，按 <span class="kbd">A</span> 一键剔除。</li>
+    <li><strong>阶段 2（Trace）：</strong> 切换至 <code>Trace</code> 阶段可见 <code>ULM20230124183658</code> 触发了 <code>Type 6</code> 标志（<code>[2, 10] s</code> 存在超过 5 s 的宽幅正向偏移），尽管其 <code>SNR1 = 3.97 dB</code>、<code>COR = 0.934</code> 均表现不俗；此时按 <span class="kbd">C</span> 对比其 <code>RF0.5</code> 与 <code>RF1.0</code> 波形后可由研究者自主裁决保留或剔除，充分体现交互式质控相较盲目自动过滤的优势。</li>
+    <li><strong>阶段 3（Stat）：</strong> 切换至 <code>Stat</code> 点击 <em>Iterate Stat</em>，留存的 7–8 条高一致性道相关系数均高于 <code>0.93</code>，叠加出的参考道清晰呈现 0.0 s 直达 P 与 4.1 s 苏必利尔省莫霍面 Ps 转换波。勾选 <em>Select page</em> 并按 <span class="kbd">Y</span> 批量标记为 <code>accepted</code>。</li>
+    <li><strong>审计导出与正向峰值归一化：</strong> 依次执行 <em>File → Export tables &amp; beams…</em> 与 <em>File → Export accepted H5…</em>，随后运行 <code>gui4rfqc-normalize --input accepted-rf.h5 --output accepted-rf-norm.h5</code> 并核查 <code>.validation.json</code> 中的读回误差与 SHA-256 校验值。</li>
+  </ol>
+</section>
+
+<!-- ==================== 第 8 章 ==================== -->
+<section class="chapter" id="ch8">
+  <h1><span class="ch-num">8</span>快捷键速查与常见故障排查</h1>
+
+  <h2>8.1 键盘快捷键一览</h2>
+  <p>
+    单键快捷键仅在焦点位于非文本输入控件且未按下修饰键（Ctrl/Cmd/Alt/Option）时触发，因此在规则输入框编辑数值或执行系统复制粘贴时不会引发误操作。
+  </p>
+
+  <div class="two-col">
+    <table class="data">
+      <thead><tr><th>快捷键</th><th>主窗口功能</th></tr></thead>
+      <tbody>
+        <tr><td><span class="kbd">Y</span></td><td>将高亮道（或全部勾选道）标为 <code>accepted</code></td></tr>
+        <tr><td><span class="kbd">N</span></td><td>将高亮道（或全部勾选道）标为 <code>rejected</code></td></tr>
+        <tr><td><span class="kbd">A</span></td><td>应用当前黄色规则自动预览</td></tr>
+        <tr><td><span class="kbd">O</span></td><td>打开 <code>Cutoff from selection…</code> 排序截断弹窗</td></tr>
+        <tr><td><span class="kbd">J</span> / <span class="kbd">U</span></td><td>撤销（Undo）/ 重做（Redo）</td></tr>
+        <tr><td><span class="kbd">↑</span> / <span class="kbd">↓</span></td><td>上移 / 下移当前高亮道</td></tr>
+        <tr><td><span class="kbd">Ctrl/Cmd+S</span></td><td>立即保存 <code>session.json</code></td></tr>
+      </tbody>
+    </table>
+
+    <table class="data">
+      <thead><tr><th>快捷键</th><th>分箱切换与诊断弹窗</th></tr></thead>
+      <tbody>
+        <tr><td><span class="kbd">G</span> / <span class="kbd">S</span></td><td>循环切换高斯宽度 / 台站</td></tr>
+        <tr><td><span class="kbd">T</span> / <span class="kbd">B</span> / <span class="kbd">P</span></td><td>循环切换年份 / BAZ 箱 / 慢度 p 箱</td></tr>
+        <tr><td><span class="kbd">D</span></td><td>打开 <code>Details</code> 单道详情弹窗（含 SNR 时窗）</td></tr>
+        <tr><td><span class="kbd">C</span></td><td>打开 <code>Compare</code>（<code>RF0.5</code> vs <code>RF1.0</code> 对比）</td></tr>
+        <tr><td><span class="kbd">E</span></td><td>打开 <code>Event waveforms</code>（SAC ZNE vs ZRT）</td></tr>
+        <tr><td><span class="kbd">Q</span></td><td>关闭当前激活的诊断弹窗（不会关闭主窗口）</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>8.2 常见告警信息与故障排查</h2>
+  <table class="data">
+    <thead>
+      <tr>
+        <th style="width:27%;">告警 / 现象</th>
+        <th style="width:34%;">触发原因</th>
+        <th style="width:39%;">建议处理方案</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="mono">group_status = too_few</td>
+        <td>当前五维箱内聚焦时窗完整的活跃道不足 3 条。</td>
+        <td>通过 <em>Windows…</em> 适当放宽 <code>group_baz_width_deg</code>（如 90°）或慢度箱宽，或改用 Decon/Trace 指标与人工目视审阅。</td>
+      </tr>
+      <tr>
+        <td class="mono">group_status = low_sample<br>effective_n &lt; 2</td>
+        <td>箱内仅有 3–5 条活跃道，或单条高权重道主导了叠加权重。</td>
+        <td>勿仅凭 <code>SW</code>/<code>RFQI</code> 阈值自动剔除，应结合 <span class="kbd">D</span> 与 <span class="kbd">E</span> 逐道核对原始波形。</td>
+      </tr>
+      <tr>
+        <td class="mono">nonconverged (iter = 50)</td>
+        <td>小样本箱或双峰波群中 <code>RobustSNR</code> 权重发生震荡未在 50 轮内收敛。</td>
+        <td>先在 <code>Decon</code>/<code>Trace</code> 阶段剔除明显坏道，再点击 <em>Iterate Stat</em>，通常 5–10 轮即可稳定收敛。</td>
+      </tr>
+      <tr>
+        <td class="mono">Corrected SAC unavailable</td>
+        <td>启动参数 <code>--manifest</code> 或 <code>--waveform-root</code> 未指向对应的 SAC 文件。</td>
+        <td>启动时显式传入 <code>--manifest</code> 与 <code>--waveform-root</code>；即使缺少 SAC 文件，主道集与 Stat 质控仍可正常运行。</td>
+      </tr>
+      <tr>
+        <td class="mono">Export location inside RF input directories</td>
+        <td>尝试将 <code>session.json</code> 或导出文件写入 <code>RF0.5/</code> 或 <code>RF1.0/</code> 目录。</td>
+        <td>选择独立的输出目录（如 <code>results/</code> 或 <code>qc_exports/</code>），确保只读输入不被污染。</td>
+      </tr>
+      <tr>
+        <td class="mono">no positive R peak in normalization window</td>
+        <td>执行 <code>gui4rfqc-normalize</code> 时某条已接受道在 <code>[-0.5, +1.5] s</code> 内无正峰值。</td>
+        <td>返回 GUI 检查该道（多为反极性 Type 4 漏网道），将其剔除并重新导出接受集后再归一化。</td>
+      </tr>
+      <tr>
+        <td class="mono">cannot import Tk / _tkinter</td>
+        <td>当前 Python 缺少 Tcl/Tk 图形库绑定。</td>
+        <td>Linux 安装 <code>python3-tk</code>，macOS 使用 Conda/Miniforge 或 Homebrew <code>python-tk</code>，并可设置 <code>GUI4RFQC_PYTHON</code> 指定解释器。</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ==================== 附录 A ==================== -->
+<section class="chapter" id="appa">
+  <h1><span class="ch-num">A</span>参考文献、推荐引用与开源许可</h1>
+
+  <h2>A.1 核心参考文献与数据致谢</h2>
+  <ol>
+    <li><strong>Yang, X., Pavlis, G. L., &amp; Wang, Y. (2016).</strong> A Quality Control Method for Teleseismic P-Wave Receiver Functions. <em>Bulletin of the Seismological Society of America</em>, 106(5), 1948–1962. DOI: <code>10.1785/0120150347</code>。参考开源原型：<code>https://github.com/xtyangpsp/RFeditor</code>。</li>
+    <li><strong>Pavlis, G. L., &amp; Vernon, F. L. (2010).</strong> Array processing of teleseismic body waves with the USArray. <em>Computers &amp; Geosciences</em>, 36(7), 910–920. DOI: <code>10.1016/j.cageo.2009.10.008</code>（SEISPP <code>RobustSNR</code> 稳健迭代叠加算法）。</li>
+    <li><strong>Ligorria, J. P., &amp; Ammon, C. J. (1999).</strong> Iterative deconvolution and receiver-function estimation. <em>Bulletin of the Seismological Society of America</em>, 89(5), 1395–1400. DOI: <code>10.1785/BSSA0890051395</code>。</li>
+    <li><strong>Eulenfeld, T. (2020).</strong> <code>rf</code>: Receiver function calculation in seismology. <em>Journal of Open Source Software</em>, 5(48), 1808. DOI: <code>10.21105/joss.01808</code>。</li>
+    <li><strong>Beyreuther, M., Barsch, R., Krischer, L., Megies, T., Behr, Y., &amp; Wassermann, J. (2010).</strong> ObsPy: A Python Toolbox for Seismology. <em>Seismological Research Letters</em>, 81(3), 530–533。</li>
+    <li><strong>Natural Resources Canada (1975).</strong> Canadian National Seismograph Network (CNSN), 台网代码 <code>CN</code>，台站 <code>ULM</code>（Lac du Bonnet, Manitoba）。DOI: <code>10.7914/SN/CN</code>。示例波形通过 EarthScope Consortium SAGE FDSN 公开服务获取，地震目录来自 USGS ComCat。</li>
+  </ol>
+
+  <h2>A.2 推荐引用（BibTeX）</h2>
+  <p>如在学术论文中使用 GUI4RFqc，请同时引用 Yang et al. (2016)、Pavlis &amp; Vernon (2010)、Ligorria &amp; Ammon (1999) 及本软件仓库：</p>
+  <pre><code>@software{gui4rfqc2026,
+  author  = {CocoBot1991},
+  title   = {GUI4RFqc: Interactive Quality Control and Processing Pipeline for Teleseismic P-Wave Receiver Functions},
+  version = {1.0.0},
+  year    = {2026},
+  url     = {https://github.com/CocoBot1991/GUI4RFqc},
+  license = {MIT}
+}</code></pre>
+
+  <h2>A.3 MIT 开源许可证</h2>
+  <p>
+    Copyright &copy; 2026 CocoBot1991. 本软件依据 MIT License 开源发布，允许在保留版权声明与许可条款的前提下免费使用、复制、修改、合并、出版、分发与再授权；软件按“原样”提供，不附带任何明示或默示担保。完整条款见仓库根目录 <code>LICENSE</code> 文件。
+  </p>
+</section>
+
+</body>
+</html>

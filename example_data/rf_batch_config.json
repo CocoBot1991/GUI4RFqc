@@ -1,0 +1,97 @@
+{
+  "manifest": "example_data/data/waveform4rf_ULM.dat",
+  "output_root": "example_data",
+  "gauss": [
+    0.5,
+    1.0
+  ],
+  "workers": 2,
+  "stations": null,
+  "events": null,
+  "limit_events": null,
+  "ignored_snr_cut": null,
+  "distance_tolerance": 0.5,
+  "waveform_root": "example_data/waveform_rf",
+  "canonical": "example_data/data/catalog_ulm_demo.csv",
+  "input_provenance": null,
+  "progress_every": 10,
+  "manifest_sha256": "ee9a00e5f8b58af034f663c76e477380f5a8a0ea4be0ee339af8314c2b737b62",
+  "schema_version": "5.0",
+  "canonical_sha256": "f117e3a4474ab34f5bee9ee3c796ffdca9d04595d77a87eef0ba92c022dd6938",
+  "canonical_origin_tolerance_s": 1e-05,
+  "input_provenance_sha256": null,
+  "source_sha256": {
+    "run_sta_rf.py": "1e9a86fa9122022252b5b48a0c76de5fad0208377a0ff7eb9231a7c736e94d0c",
+    "run_rf_batch.py": "114a45f2729950fd788e20bbb9794790b4250a64c3817dfffaa80b5ca5437c89",
+    "rf_utils.py": "de499e48be1fb558bcdc8d3ee1e714e5527f0baf84f4d735d0599dbde4b708b8",
+    "deconv_diagnostics.py": "cbd7943d69a83c0982f03b69e22c6c84291366758ba3412c5356491448606697"
+  },
+  "rf_version": "1.1.2",
+  "snr_filter_enabled": false,
+  "epsilon_definition": "deconv_iterative residual energy ratio at history[iterations - 1]",
+  "F_definition": "1 - epsilon",
+  "processing": {
+    "detrend": "simple",
+    "taper_max_percentage": 0.05,
+    "filter": "bandpass",
+    "freqmin": 0.05,
+    "freqmax_rule": "2*gauss",
+    "corners": 4,
+    "zerophase": true,
+    "rf_window_s": [
+      -5,
+      85
+    ],
+    "snr_signal_window_s": [
+      0,
+      50
+    ],
+    "snr_noise_window_s": [
+      -60,
+      -10
+    ],
+    "snr_windows_s": {
+      "SNR1": {
+        "signal": [
+          0,
+          50
+        ],
+        "noise": [
+          -60,
+          -10
+        ]
+      },
+      "SNR2": {
+        "signal": [
+          0,
+          10
+        ],
+        "noise": [
+          -11,
+          -1
+        ]
+      }
+    },
+    "deconvolve": "iterative",
+    "source_component": "Z",
+    "source_window_s": [
+      -5,
+      85
+    ],
+    "source_taper_s": 0,
+    "mute_shift": true,
+    "itmax": 400,
+    "minderr": 0.001
+  },
+  "distance_range_deg": [
+    29.5,
+    90.5
+  ],
+  "normalization_window_s": null,
+  "normalization": "none",
+  "snr_definition": "10*log10(RMS(signal)/RMS(noise))",
+  "stations_groups": {
+    "ULM": 31
+  },
+  "provenance_id": "cc47aa60fc90df94072e96f2f6b7b13eb2dd8f7cf5c60e34cb83503c025fe3c9"
+}

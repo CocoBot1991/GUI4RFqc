@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gui4rfqc"
+version = "1.0.0"
+description = "Interactive staged quality control GUI and iterative deconvolution pipeline for teleseismic P-wave receiver functions."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+authors = [
+    { name = "CocoBot1991" },
+]
+keywords = ["seismology", "receiver-function", "quality-control", "gui", "obspy", "rf"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Physics",
+]
+dependencies = [
+    "h5py>=3.10",
+    "matplotlib>=3.8",
+    "numpy>=1.26",
+    "obspy>=1.4",
+    "pandas>=2.1",
+    "rf>=1.1",
+    "scipy>=1.11",
+    "tqdm>=4.66",
+]
+
+[project.urls]
+Homepage = "https://github.com/CocoBot1991/GUI4RFqc"
+Repository = "https://github.com/CocoBot1991/GUI4RFqc"
+
+[project.scripts]
+gui4rfqc = "gui4rfqc.app:main"
+gui4rfqc-cli = "gui4rfqc.cli:main"
+gui4rfqc-rf = "gui4rfqc.pipeline.run_sta_rf:main"
+gui4rfqc-batch = "gui4rfqc.pipeline.run_rf_batch:main"
+gui4rfqc-normalize = "gui4rfqc.pipeline.normalize_accepted_rf:main"
+
+[tool.setuptools.packages.find]
+include = ["gui4rfqc*"]

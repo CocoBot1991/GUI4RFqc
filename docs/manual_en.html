@@ -1,0 +1,1467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>GUI4RFqc User's Manual (v1.0.0)</title>
+<style>
+  @page {
+    size: A4;
+    margin: 20mm 18mm 20mm 18mm;
+    @top-left {
+      content: "GUI4RFqc User's Manual · v1.0.0";
+      font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+      font-size: 8.5pt;
+      color: #5b7280;
+      border-bottom: 0.5pt solid #cfdbe3;
+      padding-bottom: 3pt;
+      margin-bottom: 6pt;
+    }
+    @top-right {
+      content: "Receiver Function Quality Control";
+      font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+      font-size: 8.5pt;
+      color: #5b7280;
+      border-bottom: 0.5pt solid #cfdbe3;
+      padding-bottom: 3pt;
+      margin-bottom: 6pt;
+    }
+    @bottom-left {
+      content: "https://github.com/CocoBot1991/GUI4RFqc";
+      font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+      font-size: 8pt;
+      color: #6b818f;
+    }
+    @bottom-right {
+      content: "Page " counter(page) " of " counter(pages);
+      font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+      font-size: 8.5pt;
+      color: #465d6b;
+    }
+  }
+  @page :first {
+    margin: 0;
+    @top-left { content: none; }
+    @top-right { content: none; }
+    @bottom-left { content: none; }
+    @bottom-right { content: none; }
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+    font-size: 9.8pt;
+    line-height: 1.54;
+    color: #1f2f3a;
+    background: #ffffff;
+  }
+
+  /* Cover page */
+  .cover {
+    width: 210mm;
+    height: 297mm;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background: linear-gradient(180deg, #163344 0%, #163344 37%, #ffffff 37%, #ffffff 100%);
+    padding: 26mm 22mm 20mm 22mm;
+    page-break-after: always;
+  }
+  .cover-top {
+    color: #ffffff;
+  }
+  .cover-badge {
+    display: inline-block;
+    padding: 4pt 10pt;
+    border-radius: 3pt;
+    background: rgba(13, 158, 150, 0.25);
+    border: 1pt solid #38b2ac;
+    color: #c8f5f2;
+    font-size: 8.5pt;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 14pt;
+  }
+  .cover-title {
+    font-size: 34pt;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin: 0 0 8pt 0;
+    line-height: 1.1;
+  }
+  .cover-subtitle {
+    font-size: 14.5pt;
+    font-weight: 400;
+    color: #d6e6ef;
+    margin: 0 0 14pt 0;
+    max-width: 155mm;
+    line-height: 1.35;
+  }
+  .cover-rule {
+    width: 58mm;
+    height: 3pt;
+    background: #14a098;
+    border: none;
+    margin: 14pt 0 0 0;
+  }
+  .cover-mid {
+    margin-top: 12mm;
+  }
+  .cover-card {
+    background: #f7fafb;
+    border: 1pt solid #d2dfe7;
+    border-radius: 6pt;
+    padding: 12pt 14pt;
+    margin-bottom: 14pt;
+  }
+  .cover-card img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 3pt;
+  }
+  .cover-card-caption {
+    font-size: 8.2pt;
+    color: #536b7a;
+    margin-top: 6pt;
+    text-align: center;
+  }
+  .cover-meta {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 9.2pt;
+    margin-top: 8pt;
+  }
+  .cover-meta td {
+    padding: 5pt 8pt;
+    border-bottom: 0.6pt solid #e0e8ee;
+    vertical-align: top;
+  }
+  .cover-meta td.k {
+    width: 34%;
+    font-weight: 700;
+    color: #1b3a4b;
+  }
+  .cover-footer {
+    border-top: 1pt solid #cfdbe3;
+    padding-top: 10pt;
+    font-size: 8.5pt;
+    color: #58707e;
+    display: flex;
+    justify-content: space-between;
+  }
+
+  /* Typography */
+  section.chapter {
+    page-break-before: always;
+  }
+  section.chapter.first-section {
+    page-break-before: auto;
+  }
+  h1 {
+    font-size: 18pt;
+    font-weight: 800;
+    color: #163344;
+    border-bottom: 2pt solid #0d6e6e;
+    padding-bottom: 4pt;
+    margin: 0 0 12pt 0;
+    letter-spacing: -0.01em;
+  }
+  h1 .ch-num {
+    color: #0d6e6e;
+    font-weight: 700;
+    margin-right: 6pt;
+  }
+  h2 {
+    font-size: 12.2pt;
+    font-weight: 700;
+    color: #1b3a4b;
+    margin: 15pt 0 6pt 0;
+    padding-left: 7pt;
+    border-left: 3pt solid #0d6e6e;
+    page-break-after: avoid;
+  }
+  h3 {
+    font-size: 10.4pt;
+    font-weight: 700;
+    color: #26485b;
+    margin: 10pt 0 4pt 0;
+    page-break-after: avoid;
+  }
+  p { margin: 0 0 7pt 0; text-align: justify; }
+  ul, ol { margin: 3pt 0 8pt 0; padding-left: 18pt; }
+  li { margin-bottom: 3pt; }
+  a { color: #0d6e6e; text-decoration: none; }
+  code {
+    font-family: "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+    font-size: 8.5pt;
+    background: #eef4f7;
+    color: #163344;
+    padding: 0.8pt 3.5pt;
+    border-radius: 2.5pt;
+  }
+  pre {
+    font-family: "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+    font-size: 8.2pt;
+    line-height: 1.45;
+    background: #f4f8fa;
+    border: 0.8pt solid #d2dfe7;
+    border-left: 3pt solid #1b3a4b;
+    border-radius: 3pt;
+    padding: 8pt 10pt;
+    margin: 6pt 0 10pt 0;
+    white-space: pre-wrap;
+    word-break: break-word;
+    break-inside: avoid;
+  }
+  pre code { background: none; padding: 0; font-size: inherit; }
+
+  /* TOC */
+  .toc-box {
+    background: #f8fbfc;
+    border: 0.8pt solid #d4e1e8;
+    border-radius: 5pt;
+    padding: 12pt 16pt;
+  }
+  .toc-list {
+    list-style: none;
+    padding-left: 0;
+    margin: 0;
+  }
+  .toc-list > li {
+    margin: 5pt 0;
+    font-weight: 700;
+    color: #163344;
+    font-size: 10pt;
+  }
+  .toc-sub {
+    list-style: none;
+    padding-left: 16pt;
+    margin: 2pt 0 5pt 0;
+    font-weight: 400;
+    font-size: 9pt;
+    color: #3d5665;
+  }
+  .toc-sub li { margin: 1.5pt 0; }
+
+  /* Tables */
+  table.data {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 7pt 0 11pt 0;
+    font-size: 8.6pt;
+    break-inside: auto;
+  }
+  table.data thead { display: table-header-group; }
+  table.data tr { break-inside: avoid; }
+  table.data th {
+    background: #1b3a4b;
+    color: #ffffff;
+    font-weight: 700;
+    text-align: left;
+    padding: 5pt 6.5pt;
+    border: 0.5pt solid #1b3a4b;
+  }
+  table.data th code {
+    background: rgba(255, 255, 255, 0.16);
+    color: #ffffff;
+  }
+  table.data td {
+    padding: 4.5pt 6.5pt;
+    border: 0.5pt solid #d4dfe6;
+    vertical-align: top;
+  }
+  table.data tbody tr:nth-child(even) { background: #f7fafc; }
+  table.data td.num, table.data th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  table.data td.mono { font-family: "SFMono-Regular", Menlo, Consolas, monospace; font-size: 8.1pt; }
+  tr.hl-good td { background: #eaf7f0 !important; }
+  tr.hl-warn td { background: #fff7e6 !important; }
+  tr.hl-bad td { background: #fdf0ef !important; }
+
+  /* Callouts & Formula blocks */
+  .callout {
+    background: #f2f8f7;
+    border: 0.8pt solid #bad7d4;
+    border-left: 3.5pt solid #0d6e6e;
+    border-radius: 3pt;
+    padding: 8pt 10pt;
+    margin: 7pt 0 10pt 0;
+    font-size: 9pt;
+    break-inside: avoid;
+  }
+  .callout.warn {
+    background: #fff9ed;
+    border-color: #ebd09d;
+    border-left-color: #d97706;
+  }
+  .callout strong.label {
+    display: inline-block;
+    color: #0d6e6e;
+    margin-right: 4pt;
+    text-transform: uppercase;
+    font-size: 8.2pt;
+    letter-spacing: 0.04em;
+  }
+  .callout.warn strong.label { color: #b45309; }
+
+  .formula {
+    background: #f8fafc;
+    border: 0.8pt solid #d5e1e8;
+    border-left: 3pt solid #2166ac;
+    border-radius: 3pt;
+    padding: 7pt 11pt;
+    margin: 6pt 0 9pt 0;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 10.2pt;
+    color: #162633;
+    break-inside: avoid;
+  }
+  .formula .eq-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 2pt 0;
+  }
+  .formula .eq-num {
+    font-family: -apple-system, Helvetica, Arial, sans-serif;
+    font-size: 8.4pt;
+    color: #5b7280;
+    margin-left: 10pt;
+    white-space: nowrap;
+  }
+  .frac {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    vertical-align: middle;
+    margin: 0 2pt;
+    font-size: 92%;
+    line-height: 1.15;
+  }
+  .frac > span:first-child {
+    border-bottom: 0.7pt solid #162633;
+    padding: 0 3pt 1pt 3pt;
+  }
+  .frac > span:last-child {
+    padding: 1pt 3pt 0 3pt;
+  }
+  .math-var { font-style: italic; }
+
+  /* Figures */
+  figure {
+    margin: 8pt 0 11pt 0;
+    padding: 7pt;
+    background: #ffffff;
+    border: 0.8pt solid #d4dfe6;
+    border-radius: 4pt;
+    break-inside: avoid;
+  }
+  figure img {
+    width: 100%;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+  }
+  figure.narrow img { width: 76%; }
+  figcaption {
+    margin-top: 6pt;
+    font-size: 8.4pt;
+    line-height: 1.42;
+    color: #465d6b;
+  }
+  figcaption strong { color: #163344; }
+
+  /* Command reference cards (SAC style) */
+  .cmd-card {
+    border: 0.8pt solid #cbd9e2;
+    border-radius: 4pt;
+    margin: 8pt 0 11pt 0;
+    break-inside: avoid;
+  }
+  .cmd-head {
+    background: #edf3f7;
+    border-bottom: 0.8pt solid #cbd9e2;
+    padding: 5pt 9pt;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+  .cmd-name {
+    font-family: "SFMono-Regular", Menlo, Consolas, monospace;
+    font-size: 10pt;
+    font-weight: 700;
+    color: #163344;
+    white-space: nowrap;
+    margin-right: 10pt;
+  }
+  .cmd-role { font-size: 8.4pt; color: #4f6775; }
+  .cmd-body { padding: 7pt 9pt; font-size: 8.8pt; }
+  .cmd-body p { margin-bottom: 5pt; }
+
+  .kbd {
+    display: inline-block;
+    font-family: "SFMono-Regular", Menlo, Consolas, monospace;
+    font-size: 8pt;
+    font-weight: 700;
+    background: #f1f5f8;
+    border: 0.8pt solid #9db3c1;
+    border-bottom-width: 1.6pt;
+    border-radius: 3pt;
+    padding: 0.5pt 4pt;
+    color: #163344;
+  }
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10pt;
+  }
+</style>
+</head>
+<body>
+
+<!-- ==================== COVER PAGE ==================== -->
+<div class="cover">
+  <div class="cover-top">
+    <div class="cover-badge">User's Manual &amp; Technical Reference · v1.0.0</div>
+    <h1 class="cover-title" style="color:#fff; border:none; padding:0; margin-bottom:8pt;">GUI4RFqc</h1>
+    <p class="cover-subtitle">Interactive Quality Control and Staged Processing Pipeline for Teleseismic P-Wave Receiver Functions</p>
+    <hr class="cover-rule">
+  </div>
+
+  <div class="cover-mid">
+    <div class="cover-card">
+      <img src="figures/gather_r.png" alt="GUI4RFqc CN.ULM Gather Preview">
+      <div class="cover-card-caption">Live GUI4RFqc gather rendered from public station CN.ULM (RF0.5 · 2023 · BAZ 135–180° · p 0.04–0.05 s/km)</div>
+    </div>
+
+    <table class="cover-meta">
+      <tr><td class="k">Software Package</td><td>GUI4RFqc (Python 3.10+ · Tkinter / Matplotlib / ObsPy / rf / h5py)</td></tr>
+      <tr><td class="k">Release Version</td><td>1.0.0 (MIT License)</td></tr>
+      <tr><td class="k">Repository</td><td>https://github.com/CocoBot1991/GUI4RFqc</td></tr>
+      <tr><td class="k">Methodological Basis</td><td>Yang, Pavlis, &amp; Wang (2016, <em>BSSA</em>); Pavlis &amp; Vernon (2010, <em>C&amp;G</em>); Ligorria &amp; Ammon (1999, <em>BSSA</em>)</td></tr>
+      <tr><td class="k">Bundled Demo Data</td><td>Canadian National Seismograph Network (CNSN) station <strong>CN.ULM</strong> (31 events, 2023–2024, RF0.5 &amp; RF1.0)</td></tr>
+      <tr><td class="k">Companion Manual</td><td>Chinese Edition: <code>docs/GUI4RFqc_User_Manual_ZH.pdf</code></td></tr>
+    </table>
+  </div>
+
+  <div class="cover-footer">
+    <span>GUI4RFqc Documentation Suite</span>
+    <span>Independent Clean-Room Python Implementation · MIT License</span>
+  </div>
+</div>
+
+<!-- ==================== TABLE OF CONTENTS ==================== -->
+<section class="chapter first-section" id="toc">
+  <h1>Table of Contents</h1>
+  <div class="toc-box">
+    <ol class="toc-list">
+      <li><a href="#ch1">Chapter 1. Introduction &amp; Scientific Background</a>
+        <ul class="toc-sub">
+          <li>1.1 Purpose, Design Philosophy &amp; Application Scope</li>
+          <li>1.2 Scientific Provenance &amp; Comparison with <code>xtyangpsp/RFeditor</code></li>
+          <li>1.3 End-to-End Processing and QC Architecture</li>
+        </ul>
+      </li>
+      <li><a href="#ch2">Chapter 2. Installation &amp; Quick-Start Tutorial</a>
+        <ul class="toc-sub">
+          <li>2.1 Software Requirements &amp; Installation</li>
+          <li>2.2 Five-Minute Quick Start on Bundled <code>CN.ULM</code> Data</li>
+          <li>2.3 Running GUI4RFqc on Your Own Station Data</li>
+        </ul>
+      </li>
+      <li><a href="#ch3">Chapter 3. Data Formats, Headers &amp; File Specifications</a>
+        <ul class="toc-sub">
+          <li>3.1 Corrected Z/N/E SAC Input &amp; Three-Line Waveform Manifest</li>
+          <li>3.2 Unnormalized RF HDF5 (Schema 5.0) &amp; Metadata CSV</li>
+          <li>3.3 Reproducible Session Files &amp; Exported Audit Artifacts</li>
+        </ul>
+      </li>
+      <li><a href="#ch4">Chapter 4. Processing Pipeline &amp; Mathematical Reference</a>
+        <ul class="toc-sub">
+          <li>4.1 Origin-Aligned Resampling &amp; Pre-Deconvolution Conditioning</li>
+          <li>4.2 Iterative Deconvolution Residual Diagnostics (&epsilon;, <em>F</em>) &amp; SNR (SNR1, SNR2)</li>
+          <li>4.3 Trace-Level Amplitude &amp; Morphology Detectors (PKA, AKA, Type 4 / 5 / 6)</li>
+          <li>4.4 Five-Dimensional Stratification &amp; Group Readiness States</li>
+          <li>4.5 SEISPP <code>RobustSNR</code> Iterative Stacking &amp; Group Metrics (SW, COR, RFQI)</li>
+          <li>4.6 Display Gain Calibration &amp; Post-QC Positive-Peak Normalization</li>
+        </ul>
+      </li>
+      <li><a href="#ch5">Chapter 5. Interactive GUI Operations Manual</a>
+        <ul class="toc-sub">
+          <li>5.1 Main Window Anatomy &amp; Layout</li>
+          <li>5.2 Five-Dimensional Group Navigation, View Modes &amp; Gather Display</li>
+          <li>5.3 Staged QC Rules, Auto-Preview &amp; <code>Iterate Stat</code></li>
+          <li>5.4 Reference Beams, Trace Details, Gaussian Compare &amp; Event Waveforms</li>
+          <li>5.5 Batch Selection, <code>Cutoff from selection…</code>, Undo/Redo &amp; Exports</li>
+        </ul>
+      </li>
+      <li><a href="#ch6">Chapter 6. Command-Line Reference Manual</a>
+        <ul class="toc-sub">
+          <li><code>gui4rfqc</code> · <code>gui4rfqc-cli</code> · <code>gui4rfqc-rf</code> · <code>gui4rfqc-batch</code> · <code>gui4rfqc-normalize</code> · <code>prepare_ulm_demo.py</code></li>
+        </ul>
+      </li>
+      <li><a href="#ch7">Chapter 7. Worked Example: End-to-End QC on Station CN.ULM</a></li>
+      <li><a href="#ch8">Chapter 8. Keyboard Shortcuts &amp; Troubleshooting Reference</a></li>
+      <li><a href="#appa">Appendix A. Scientific References, Citation &amp; License</a></li>
+    </ol>
+  </div>
+
+  <div class="callout" style="margin-top:12pt;">
+    <strong class="label">Manual Conventions</strong>
+    Command names and flags appear in <code>monospace</code>; interactive keyboard shortcuts appear as <span class="kbd">Y</span>, <span class="kbd">N</span>, <span class="kbd">A</span>;
+    GUI menu paths use arrows such as <em>File → Export accepted H5…</em>; mathematical intervals use standard bracket notation where <code>[a, b]</code> denotes a closed interval and <code>[a, b)</code> denotes a half-open interval excluding <code>b</code>.
+  </div>
+</section>
+
+<!-- ==================== CHAPTER 1 ==================== -->
+<section class="chapter" id="ch1">
+  <h1><span class="ch-num">1</span>Introduction &amp; Scientific Background</h1>
+
+  <h2>1.1 Purpose, Design Philosophy &amp; Application Scope</h2>
+  <p>
+    <strong>GUI4RFqc</strong> is an open-source, cross-platform Python desktop application and supporting computation pipeline for
+    interactive quality control (QC) of teleseismic P-wave receiver functions (RFs). Receiver functions isolate P-to-S converted
+    phases from crustal and upper-mantle discontinuities (such as the Moho and lithosphere–asthenosphere boundary), but individual
+    traces routinely suffer from low signal-to-noise ratio (SNR), deconvolution instability, reversed first-motion polarity,
+    high-amplitude late coda, or long-period baseline drift. Manual inspection alone is slow and hard to reproduce, whereas
+    blind automated thresholds frequently discard informative arrivals or retain subtle phase-distorted outliers.
+  </p>
+  <p>
+    GUI4RFqc resolves this trade-off through five design principles:
+  </p>
+  <ul>
+    <li><strong>Non-destructive read-only inputs:</strong> Source RF HDF5 archives and metadata CSVs are SHA-256 fingerprinted and never modified in place. Every review decision is stored in a portable <code>session.json</code> file and exported strictly outside input directories.</li>
+    <li><strong>Unnormalized-before-QC workflow:</strong> Receiver functions are computed and reviewed <em>without</em> peak amplitude normalization so that true relative amplitudes (PKA, AKA, deconvolution fit <em>F</em>, and raw-amplitude robust stacks) remain undistorted during QC. Positive-peak normalization is deferred to a verified post-QC stage.</li>
+    <li><strong>Three-stage review discipline:</strong> Quality control separates <em>Decon</em> (waveform SNR, amplitude, and deconvolution fit), <em>Trace</em> (single-trace morphology detectors), and <em>Stat</em> (group-level robust stack coherence), with live non-destructive yellow auto-preview prior to explicit rule application.</li>
+    <li><strong>Complete waveform provenance on demand:</strong> From any RF trace, the analyst can immediately open full-window Z/R/T RF details with SNR1/SNR2 windows, side-by-side Gaussian width comparison (<code>RF0.5</code> vs. <code>RF1.0</code>), and pre-deconvolution corrected SAC Z/N/E vs. Z/R/T event waveforms.</li>
+    <li><strong>Full auditability:</strong> Every manual decision, rule batch, parameter adjustment, and Stat iteration is logged in an undoable history stack and exported into nine reproducible CSV/JSON/NPZ audit artifacts.</li>
+  </ul>
+
+  <h2>1.2 Scientific Provenance &amp; Comparison with <code>xtyangpsp/RFeditor</code></h2>
+  <p>
+    The staged QC methodology in GUI4RFqc is adapted from <strong>Yang, Pavlis, &amp; Wang (2016)</strong> (<em>BSSA</em>, 106(5), 1948–1962)
+    and inspired by the original C++/Antelope/SEISPP/Motif tool <code>xtyangpsp/RFeditor</code>.
+    The group-level robust reference beam implements the <code>RobustSNR</code> iterative weighting scheme of
+    <strong>Pavlis &amp; Vernon (2010)</strong> (<em>Computers &amp; Geosciences</em>, 36(7), 910–920), and the bundled
+    deconvolution pipeline uses the time-domain iterative deconvolution of <strong>Ligorria &amp; Ammon (1999)</strong>
+    via the Python <code>rf</code> and <code>ObsPy</code> libraries.
+  </p>
+  <div class="callout">
+    <strong class="label">Clean-Room Implementation Note</strong>
+    GUI4RFqc is an independent, clean-room Python implementation of the published scientific methods and contains zero source code copied from <code>xtyangpsp/RFeditor</code>.
+  </div>
+
+  <table class="data">
+    <thead>
+      <tr>
+        <th style="width:19%;">Dimension</th>
+        <th style="width:37%;">Original <code>RFeditor</code> (Yang et al., 2016)</th>
+        <th style="width:44%;">GUI4RFqc (This Package)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Platform &amp; Stack</strong></td>
+        <td>C++ / Antelope DB / SEISPP / X11-Motif (Linux/Unix workstation)</td>
+        <td>Pure Python 3.10+ / Tkinter / Matplotlib / ObsPy / <code>rf</code> / HDF5 (macOS, Linux, Windows)</td>
+      </tr>
+      <tr>
+        <td><strong>Deconvolution &amp; Fit Metric</strong></td>
+        <td>Generalized Iterative Deconvolution (GID) with Deconvolution Success Index (<code>DSI</code>)</td>
+        <td>Ligorria &amp; Ammon (1999) iterative deconvolution (<code>itmax=400</code>, <code>minderr=0.001</code>) with exact residual energy ratio <code>epsilon</code> and fit <code>F = 1 − epsilon</code></td>
+      </tr>
+      <tr>
+        <td><strong>Pre-Decon SNR</strong></td>
+        <td>Single SNR definition from workflow headers</td>
+        <td>Dual pre-deconvolution filtered-R metrics: broad-window <code>SNR1</code> (<code>[0,50)</code>/<code>[-60,-10)</code> s) and P-focused <code>SNR2</code> (<code>[0,10)</code>/<code>[-11,-1)</code> s), factor <code>10 log10(RMS_s/RMS_n)</code>; no hard pre-decon SNR discard</td>
+      </tr>
+      <tr>
+        <td><strong>Group Stratification</strong></td>
+        <td>Station-level or BAZ/slowness subsets</td>
+        <td>Explicit 5-D stratification: <code>(Gaussian, Station, UTC Year, BAZ bin, p bin)</code> with configurable bin widths and automatic <code>too_few</code> / <code>low_sample</code> / <code>ready</code> diagnostics</td>
+      </tr>
+      <tr>
+        <td><strong>Morphology Checks</strong></td>
+        <td>Type 4 (negative first arrival), Type 5 (large coda), Type 6 (low-frequency drift)</td>
+        <td>Exact digitized gates with continuous diagnostics (<code>type4_peak</code>, <code>type5_diff</code>, <code>type6_longest_s</code>, <code>type6_windows</code>) and linearly interpolated exact zero-crossing scan</td>
+      </tr>
+      <tr>
+        <td><strong>Stacking &amp; RFQI</strong></td>
+        <td>SEISPP <code>RobustSNR</code> (<code>power=1</code>), <code>SW</code>, <code>COR</code>, <code>RFQI</code></td>
+        <td>Exact <code>RobustSNR</code> re-implementation returning both raw-amplitude and unit-L2 reference beams, <code>n_eff</code>, signed <code>COR</code>, guarded <code>RFQI</code>, and one-click <code>Iterate Stat</code></td>
+      </tr>
+      <tr>
+        <td><strong>Interactive UX &amp; Provenance</strong></td>
+        <td>Single-component review with trace kill/restore</td>
+        <td>Synced gather + table, <code>RF R</code> / <code>RF ZRT</code> modes, yellow auto-preview, <code>Details</code> + <code>Compare (RF0.5/RF1.0)</code> + <code>Event waveforms</code> popups, <code>Cutoff from selection…</code>, Undo/Redo, SHA-256 session &amp; 9-file audit export</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>1.3 End-to-End Processing and QC Architecture</h2>
+  <p>
+    Figure 1.1 summarizes the five-stage workflow supported by GUI4RFqc: from velocity-corrected 3-component SAC records on a
+    common origin grid, through multi-Gaussian unnormalized RF computation and interactive staged QC, to verified post-QC
+    positive-peak normalization ready for <em>H–κ</em> stacking, CCP migration, or waveform inversion.
+  </p>
+  <figure>
+    <img src="figures/workflow_pipeline.svg" alt="GUI4RFqc Five-Stage Workflow">
+    <figcaption><strong>Figure 1.1.</strong> End-to-end GUI4RFqc pipeline separating raw unnormalized RF computation, non-destructive staged interactive QC, reproducible audit exports, and verified post-QC normalization.</figcaption>
+  </figure>
+</section>
+
+<!-- ==================== CHAPTER 2 ==================== -->
+<section class="chapter" id="ch2">
+  <h1><span class="ch-num">2</span>Installation &amp; Quick-Start Tutorial</h1>
+
+  <h2>2.1 Software Requirements &amp; Installation</h2>
+  <p>
+    GUI4RFqc requires <strong>Python 3.10 or newer</strong> with a working <strong>Tk/Tcl (Tkinter)</strong> installation and the
+    standard scientific seismology stack: <code>numpy</code>, <code>scipy</code>, <code>pandas</code>, <code>h5py</code>,
+    <code>matplotlib</code>, <code>obspy</code>, <code>rf</code>, and <code>tqdm</code>.
+  </p>
+  <pre><code># 1. Clone the repository
+git clone https://github.com/CocoBot1991/GUI4RFqc.git
+cd GUI4RFqc
+
+# 2. Create a clean virtual environment (or Conda environment with tk)
+python3 -m venv .venv
+source .venv/bin/activate
+
+# 3. Install dependencies and GUI4RFqc in editable mode
+pip install -U pip
+pip install -r requirements.txt
+pip install -e .</code></pre>
+
+  <div class="callout warn">
+    <strong class="label">macOS &amp; Linux Tkinter Note</strong>
+    On Linux (Debian/Ubuntu), install <code>python3-tk</code> if <code>import tkinter</code> fails. On macOS, use python.org builds, Homebrew Python with <code>python-tk</code>, or Conda/Miniforge (<code>conda install tk</code>) so that Tk 8.6+ is bundled cleanly.
+  </div>
+
+  <h2>2.2 Five-Minute Quick Start on Bundled <code>CN.ULM</code> Data</h2>
+  <p>
+    GUI4RFqc ships with a complete, self-contained public test dataset under <code>example_data/</code> derived from Canadian National
+    Seismograph Network (CNSN) broadband station <strong>CN.ULM</strong> (Lac du Bonnet, Manitoba, Canada; 50.2503°N, 95.8750°W)
+    covering 31 teleseismic earthquakes from 2023–2024 (<em>M<sub>w</sub></em> 5.6–7.8, epicentral distances 33.9°–87.9°). Both
+    <code>RF0.5</code> and <code>RF1.0</code> unnormalized HDF5 archives and the underlying 20 Hz corrected Z/N/E SAC files are included (~11 MB total).
+  </p>
+  <pre><code># Verify the installation with a non-interactive self-test
+./scripts/run_gui.sh --selftest
+
+# Launch the interactive GUI on the bundled CN.ULM demo dataset
+gui4rfqc
+# (equivalently: python -m gui4rfqc  or  ./scripts/run_gui.sh)</code></pre>
+  <p>
+    Follow this five-minute tour inside the opened window:
+  </p>
+  <ol>
+    <li><strong>Inspect the default group:</strong> Select <code>Gaussian = RF0.5</code>, <code>Station = ULM</code>, <code>Year = 2023</code>, <code>BAZ = 135–180°</code>, <code>p = 0.04–0.05</code> (12 traces). Observe the coherent direct P arrival at <code>0 s</code> and the prominent Archean Moho Ps conversion near <code>4.1 s</code> on the bottom <em>Group reference</em> trace.</li>
+    <li><strong>Toggle Z/R/T display:</strong> Change <em>Display</em> from <code>RF R</code> to <code>RF ZRT</code> to verify clean vertical Z pulses and inspect transverse T energy alongside the radial Moho arrival.</li>
+    <li><strong>Preview a Stage-1 Decon rule:</strong> Click <em>Rules…</em>, check <code>SNR1</code>, enter <code>Minimum = 2.0</code>, and click <em>Done</em>. Low-SNR traces immediately highlight in yellow across both the gather and trace table without changing any decision. Press <span class="kbd">A</span> (or click <em>Apply preview</em>) to reject the highlighted traces.</li>
+    <li><strong>Inspect trace waveforms:</strong> Highlight any trace and press <span class="kbd">D</span> (<em>Details</em>), <span class="kbd">C</span> (<em>Compare</em> <code>RF0.5</code> vs. <code>RF1.0</code>), or <span class="kbd">E</span> (<em>Event waveforms</em>). Press <span class="kbd">Q</span> to close the active popup.</li>
+    <li><strong>Iterate group statistics:</strong> Switch <em>Stage</em> to <code>Stat</code>, inspect <code>SW</code>, <code>COR</code>, and <code>RFQI</code>, and click <em>Iterate Stat</em> to recompute the <code>RobustSNR</code> beam over surviving traces. Press <span class="kbd">J</span> at any time to undo.</li>
+  </ol>
+
+  <h2>2.3 Running GUI4RFqc on Your Own Station Data</h2>
+  <p>
+    To analyze a custom dataset, organize your corrected velocity Z/N/E SAC files with a three-line manifest <code>data/waveform4rf_&lt;STA&gt;.dat</code>, compute unnormalized <code>RF0.5</code> and <code>RF1.0</code> products using <code>gui4rfqc-batch</code>, and launch <code>gui4rfqc</code> pointing at that root directory:
+  </p>
+  <pre><code># Step 1: Compute unnormalized RF0.5 and RF1.0 archives
+gui4rfqc-batch \
+  --manifest /path/to/project/data/waveform4rf_STA.dat \
+  --waveform-root /path/to/project/waveform_rf \
+  --output-root /path/to/project \
+  --gauss 0.5 1.0 --workers 4
+
+# Step 2: Launch interactive QC (session saved outside RF0.5/RF1.0)
+gui4rfqc \
+  --root /path/to/project \
+  --session /path/to/project/qc_sessions/sta_qc.json
+
+# Step 3: Normalize the exported accepted-rf.h5 after QC
+gui4rfqc-normalize \
+  --input /path/to/project/qc_exports/accepted-rf.h5 \
+  --output /path/to/project/qc_exports/accepted-rf-norm.h5</code></pre>
+</section>
+
+<!-- ==================== CHAPTER 3 ==================== -->
+<section class="chapter" id="ch3">
+  <h1><span class="ch-num">3</span>Data Formats, Headers &amp; File Specifications</h1>
+
+  <h2>3.1 Corrected Z/N/E SAC Input &amp; Three-Line Waveform Manifest</h2>
+  <p>
+    The RF computation pipeline (<code>gui4rfqc-rf</code> / <code>gui4rfqc-batch</code>) and the interactive waveform popups
+    (<em>Details</em> and <em>Event waveforms</em>) read instrument-response-corrected velocity SAC files resampled onto a
+    common origin-aligned time grid (default 20 Hz, 1000 s starting at event origin). Required SAC header fields are:
+  </p>
+  <table class="data">
+    <thead>
+      <tr>
+        <th style="width:22%;">SAC Header Field(s)</th>
+        <th style="width:28%;">Meaning</th>
+        <th style="width:50%;">Requirement &amp; Notes</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="mono">nzyear, nzjday, nzhour, nzmin, nzsec, nzmsec</td>
+        <td>Reference timestamp (event origin)</td>
+        <td>Populated automatically by <code>sac_origin_headers(origin)</code>; millisecond rounding carries cleanly across second boundaries.</td>
+      </tr>
+      <tr>
+        <td class="mono">o, b, e</td>
+        <td>Origin offset (0.0 s), begin (0.0 s), end (s)</td>
+        <td>Trace starts at or before P-60 s and extends through P+85 s so both <code>SNR1</code> and <code>[-5, 85] s</code> RF windows are complete.</td>
+      </tr>
+      <tr>
+        <td class="mono">stla, stlo, stel</td>
+        <td>Station coordinates &amp; elevation</td>
+        <td>Decimal degrees (WGS84) and meters. Used by <code>rf.rfstats</code> for <code>iasp91</code> ray tracing.</td>
+      </tr>
+      <tr>
+        <td class="mono">evla, evlo, evdp, mag</td>
+        <td>Event hypocenter &amp; magnitude</td>
+        <td>Event depth in kilometers (converted to meters when passed to <code>rfstats</code> if needed); magnitude stored in metadata.</td>
+      </tr>
+      <tr>
+        <td class="mono">gcarc, az, baz, lcalda</td>
+        <td>Epicentral geometry</td>
+        <td>Back-azimuth <code>baz</code> (degrees clockwise from North) and distance <code>gcarc</code> (30°–90° ± 0.5°).</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p>
+    Waveforms are indexed by a plain-text <strong>three-line manifest</strong> (e.g., <code>example_data/data/waveform4rf_ULM.dat</code>),
+    where every consecutive triplet of lines lists the Z, N, and E SAC paths (relative to <code>--waveform-root</code> or absolute)
+    following the filename convention <code>&lt;EVENT_ID&gt;.&lt;NET&gt;.&lt;STA&gt;.&lt;LOC&gt;.&lt;CHA&gt;.sac</code>:
+  </p>
+  <pre><code>ULM20230906234804/ULM20230906234804.CN.ULM.--.HHZ.sac
+ULM20230906234804/ULM20230906234804.CN.ULM.--.HHN.sac
+ULM20230906234804/ULM20230906234804.CN.ULM.--.HHE.sac</code></pre>
+  <p>
+    An optional canonical event catalog CSV (<code>--canonical</code>, columns <code>event, time_utc, latitude, longitude, depth_km, mw, distance_deg, baz</code>)
+    cross-checks SAC origin headers within <code>10<sup>−5</sup> s</code> without silently altering SAC timing.
+  </p>
+
+  <h2>3.2 Unnormalized RF HDF5 (Schema 5.0) &amp; Metadata CSV</h2>
+  <p>
+    For each Gaussian width (<code>RF0.5</code>, <code>RF1.0</code>), the pipeline writes two paired files per station:
+    <code>rf.&lt;STA&gt;.h5</code> (ObsPyH5 format readable by <code>rf.read_rf</code> and <code>h5py</code>) and
+    <code>info.&lt;STA&gt;.csv</code> (tabular per-event diagnostics). Each RF record is uniquely identified across sessions by a
+    6-tuple key:
+  </p>
+  <pre><code>(version, network, station, location, event_id, band)   # e.g. ("RF0.5", "CN", "ULM", "--", "ULM20230906234804", "HH")</code></pre>
+  <p>
+    Every dataset inside <code>rf.&lt;STA&gt;.h5</code> stores full unnormalized Z/R/T traces on <code>[-5, 85] s</code> relative to
+    theoretical <code>iasp91</code> P onset, together with HDF5 attributes including <code>onset</code>, <code>delta</code>,
+    <code>back_azimuth</code>, <code>slowness</code>, <code>distance</code>, <code>snr1</code>, <code>snr2</code>,
+    <code>epsilon_Z/R/T</code>, <code>F_Z/R/T</code>, <code>iterations_Z/R/T</code>, <code>normalization="none"</code>,
+    <code>schema_version="5.0"</code>, and <code>provenance_id</code>.
+  </p>
+
+  <h2>3.3 Reproducible Session Files &amp; Exported Audit Artifacts</h2>
+  <p>
+    GUI4RFqc enforces strict separation between immutable inputs and user outputs. Attempting to save a session or export file inside
+    <code>RF0.5/</code> or <code>RF1.0/</code> is blocked automatically. The table below enumerates every output artifact:
+  </p>
+  <table class="data">
+    <thead>
+      <tr>
+        <th style="width:27%;">Output File</th>
+        <th style="width:15%;">Producer</th>
+        <th style="width:58%;">Contents &amp; Purpose</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="mono">session.json</td>
+        <td>GUI / Export</td>
+        <td>Schema version, SHA-256 fingerprints of all input H5/CSV files, editable QC parameters, saved stage rules, explicit per-trace decisions (<code>accepted</code>/<code>rejected</code>/<code>unreviewed</code>) with reasons and timestamps, undo/redo history, and UI view state.</td>
+      </tr>
+      <tr>
+        <td class="mono">metrics.csv</td>
+        <td>Export / CLI</td>
+        <td>Joined per-trace table containing current metrics, review state/reason/source/override, and prefixed <code>baseline_*</code> initial metrics.</td>
+      </tr>
+      <tr>
+        <td class="mono">groups.csv</td>
+        <td>Export / CLI</td>
+        <td>Multi-stage (<code>baseline</code> and <code>current</code>) per-group summary tables: bin edges, <code>n_total</code>, <code>n_active</code>, <code>n_excluded</code>, <code>group_status</code>, <code>group_warning</code>, <code>effective_n</code>, <code>converged</code>, <code>iterations</code>, <code>stack_delta</code>, <code>dt_s</code>.</td>
+      </tr>
+      <tr>
+        <td class="mono">membership.csv<br>failures.csv</td>
+        <td>Export / CLI</td>
+        <td>Trace-to-group membership with active flags and <code>current_exclusion_reason</code>; plus <code>failures.csv</code> cataloging any non-<code>ok</code> rows from input CSVs.</td>
+      </tr>
+      <tr>
+        <td class="mono">beams.npz<br>beams.json</td>
+        <td>Export / CLI</td>
+        <td>Compressed NumPy archive storing <code>times</code>, <code>raw_beam</code>, <code>normalized_beam</code>, and <code>weights</code> for baseline and current beams, paired with a JSON manifest mapping each prefix to group identity, <code>weight_ids</code>, and convergence diagnostics.</td>
+      </tr>
+      <tr>
+        <td class="mono">params.json<br>summary.json</td>
+        <td>Export / CLI</td>
+        <td><code>params.json</code> stores baseline/current QC parameters and machine-readable <code>metric_definitions</code>; <code>summary.json</code> records input SHA-256 fingerprint, record counts, review totals, and convergence counts.</td>
+      </tr>
+      <tr>
+        <td class="mono">accepted-rf.h5</td>
+        <td>GUI Export</td>
+        <td>Full unnormalized Z/R/T triplets (<code>[-5, 85] s</code>) for traces explicitly marked <code>accepted</code>, preserving all HDF5 scientific attributes under <code>&lt;version&gt;/&lt;source_dataset_path&gt;</code>.</td>
+      </tr>
+      <tr>
+        <td class="mono">*-norm.h5<br>*.manifest.csv<br>*.validation.json</td>
+        <td><code>gui4rfqc-normalize</code></td>
+        <td>Post-QC positive-peak normalized HDF5 archive, per-triplet divisor manifest (divisor value, peak time, sample count), and full SHA-256 + readback verification audit JSON.</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ==================== CHAPTER 4 ==================== -->
+<section class="chapter" id="ch4">
+  <h1><span class="ch-num">4</span>Processing Pipeline &amp; Mathematical Reference</h1>
+
+  <h2>4.1 Origin-Aligned Resampling &amp; Pre-Deconvolution Conditioning</h2>
+  <p>
+    Before receiver-function computation, raw Z/N/E seismograms are demeaned, linearly detrended, tapered (1% cosine), deconvolved
+    for instrument response to ground velocity (<code>pre_filt = (0.005, 0.01, 8.0, 9.5) Hz</code>, <code>water_level = 60 dB</code>),
+    and resampled onto an exact common 20 Hz origin-aligned grid by <code>waveform_timing.resample_common_grid</code>. Integer
+    decimation factors use zero-phase polyphase FIR filtering (<code>scipy.signal.resample_poly</code>); non-integer rates or
+    sub-sample phase offsets use windowed Lanczos interpolation (<code>a = 20</code>) after an explicit anti-aliasing low-pass filter
+    at <code>0.9 × f<sub>Nyq</sub></code>.
+  </p>
+  <p>
+    Inside <code>run_sta_rf.py</code>, each 3-component Z/N/E group undergoes: (1) simple detrend, (2) 5% Hann taper, (3) 4th-order
+    zero-phase Butterworth bandpass filter between <code>f<sub>min</sub> = 0.05 Hz</code> and <code>f<sub>max</sub> = 2 × a<sub>G</sub></code>
+    (giving <code>0.05–1.0 Hz</code> for <code>RF0.5</code> and <code>0.05–2.0 Hz</code> for <code>RF1.0</code>), (4) rotation
+    <code>NE → RT</code> using theoretical back-azimuth, and (5) arrival-time calculation via the <code>iasp91</code> global velocity model.
+    Importantly, <strong>no trace is silently dropped on SNR prior to deconvolution</strong>—all traces reaching the RF stage are
+    retained for transparent QC in the GUI.
+  </p>
+
+  <h2>4.2 Iterative Deconvolution Residual Diagnostics (&epsilon;, <em>F</em>) &amp; SNR</h2>
+  <p>
+    Receiver functions are calculated with Ligorria &amp; Ammon (1999) time-domain iterative deconvolution
+    (<code>rf.deconvolve.deconv_iterative</code>) using the vertical component <em>u<sub>Z</sub></em> as source wavelet over
+    <code>[-5, 85] s</code> relative to P onset, with <code>itmax = 400</code>, <code>minderr = 0.001</code>, <code>mute_shift = True</code>,
+    <code>tshift = 5.0 s</code>, and <code>normalize = None</code>. Letting <em>u<sub>R</sub></em> denote the observed filtered radial trace
+    and <em>û<sub>R</sub></em> the reconstructed radial trace obtained by convolving the iterative radial RF with <em>u<sub>Z</sub></em>,
+    the final residual squared energy ratio &epsilon; and complementary fit <em>F</em> are defined as:
+  </p>
+  <div class="formula">
+    <div class="eq-row">
+      <span>
+        &epsilon; = <span class="frac"><span>‖<span class="math-var">u</span><sub>R</sub> &minus; <span class="math-var">û</span><sub>R</sub>‖<sub>2</sub><sup>2</sup></span><span>‖<span class="math-var">u</span><sub>R</sub>‖<sub>2</sub><sup>2</sup></span></span>,
+        &nbsp;&nbsp;&nbsp;&nbsp;
+        <span class="math-var">F</span> = 1 &minus; &epsilon; &nbsp;&isin; [0, 1]
+      </span>
+      <span class="eq-num">(4.1)</span>
+    </div>
+  </div>
+  <p>
+    Here &epsilon; is extracted directly from <code>history[iterations &minus; 1]</code> of the iterative deconvolution residual history
+    (<code>deconv_diagnostics.py</code>). Higher <em>F</em> indicates better waveform reconstruction; <em>F</em> replaces the GID
+    Deconvolution Success Index (<code>DSI</code>) of Yang et al. (2016) inside <code>RFQI</code>.
+  </p>
+  <p>
+    Two pre-deconvolution signal-to-noise ratios are computed on the bandpass-filtered radial component <em>u<sub>R</sub></em>(<em>t</em>)
+    prior to deconvolution using the amplitude-ratio RMS decibel convention (factor <strong>10</strong>):
+  </p>
+  <div class="formula">
+    <div class="eq-row">
+      <span>
+        SNR = 10 log<sub>10</sub>
+        <span class="frac"><span>RMS(<span class="math-var">u</span><sub>R</sub>, <span class="math-var">W</span><sub>sig</sub>)</span><span>RMS(<span class="math-var">u</span><sub>R</sub>, <span class="math-var">W</span><sub>noise</sub>)</span></span>
+        &nbsp;[dB],
+        &nbsp;&nbsp;
+        RMS(<span class="math-var">x</span>) = &radic;<span style="display:inline-block; border-top:0.75pt solid #162633; padding:1pt 3pt 0 2pt; line-height:1.15;">(1/<span class="math-var">N</span>)&thinsp;&sum;<span class="math-var">x</span><sub>k</sub><sup>2</sup></span>
+      </span>
+      <span class="eq-num">(4.2)</span>
+    </div>
+  </div>
+  <ul>
+    <li><strong><code>SNR1</code> (broad P-coda window):</strong> signal <code>[0, 50) s</code>, noise <code>[-60, -10) s</code>.</li>
+    <li><strong><code>SNR2</code> (P-onset window):</strong> signal <code>[0, 10) s</code>, noise <code>[-11, -1) s</code>.</li>
+  </ul>
+
+  <h2>4.3 Trace-Level Amplitude &amp; Morphology Detectors</h2>
+  <p>
+    All single-trace metrics operate on native radial RF samples <em>r</em>(<em>t</em>) inside the configurable
+    <code>focus_window</code> (default closed interval <code>[-2.0, 10.0] s</code>):
+  </p>
+  <div class="formula">
+    <div class="eq-row">
+      <span>
+        PKA = max<sub><span class="math-var">t</span> &isin; [t<sub>0</sub>, t<sub>1</sub>]</sub> |<span class="math-var">r</span>(<span class="math-var">t</span>)|,
+        &nbsp;&nbsp;&nbsp;&nbsp;
+        AKA = <span class="frac"><span>1</span><span><span class="math-var">N</span></span></span> &sum;<sub><span class="math-var">t</span> &isin; [t<sub>0</sub>, t<sub>1</sub>]</sub> |<span class="math-var">r</span>(<span class="math-var">t</span>)|
+      </span>
+      <span class="eq-num">(4.3)</span>
+    </div>
+  </div>
+  <p>
+    Three Stage-2 (<em>Trace</em>) morphological detectors identify non-physical receiver functions following Yang et al. (2016),
+    recording both a boolean flag and continuous diagnostic quantities:
+  </p>
+  <div class="formula">
+    <div class="eq-row">
+      <span><strong>Type 4 (negative direct P):</strong>&nbsp; <span class="math-var">p</span><sub>4</sub> = max<sub><span class="math-var">t</span> &isin; [-2, 5]</sub> <span class="math-var">r</span>(<span class="math-var">t</span>), &nbsp;&nbsp; hit iff <span class="math-var">p</span><sub>4</sub> &le; 0</span>
+      <span class="eq-num">(4.4)</span>
+    </div>
+    <div class="eq-row">
+      <span>
+        <strong>Type 5 (excessive coda):</strong>&nbsp;
+        <span class="math-var">A</span><sub>ref</sub> = max<sub><span class="math-var">t</span> &isin; [0, 5)</sub> |<span class="math-var">r</span>(<span class="math-var">t</span>)|, &nbsp;
+        <span class="math-var">A</span><sub>coda</sub> = max<sub><span class="math-var">t</span> &isin; [5, 10]</sub> |<span class="math-var">r</span>(<span class="math-var">t</span>)|, &nbsp;
+        &Delta;<span class="math-var">A</span><sub>5</sub> = <span class="frac"><span><span class="math-var">A</span><sub>coda</sub> &minus; <span class="math-var">A</span><sub>ref</sub></span><span>PKA</span></span>, &nbsp; hit iff &Delta;<span class="math-var">A</span><sub>5</sub> &gt; 0
+      </span>
+      <span class="eq-num">(4.5)</span>
+    </div>
+    <div class="eq-row">
+      <span>
+        <strong>Type 6 (low-frequency drift):</strong>&nbsp; scan [<span class="math-var">a</span>, <span class="math-var">b</span>] = [2, 10] s for any closed window [<span class="math-var">s</span>, <span class="math-var">s</span> + <span class="math-var">L</span>] (<span class="math-var">L</span> = 5.0 s) containing no zero or sign crossing
+      </span>
+      <span class="eq-num">(4.6)</span>
+    </div>
+  </div>
+  <p>
+    In <strong>Type 5</strong>, the reference gate <code>[0, 5) s</code> is intentionally half-open while the coda gate <code>[5, 10] s</code> is
+    closed so a sample exactly at <code>5.0 s</code> belongs unambiguously to the coda gate. In <strong>Type 6</strong>, zeros include samples
+    with <code>|r(t)| &le; 10<sup>&minus;12</sup> × PKA</code> as well as linearly interpolated sign crossings between consecutive samples;
+    GUI4RFqc reports both the longest crossing-free interval (<code>type6_longest_s</code>) and the count of qualifying full windows
+    (<code>type6_windows</code>).
+  </p>
+
+  <h2>4.4 Five-Dimensional Stratification &amp; Group Readiness States</h2>
+  <p>
+    To prevent azimuthal anisotropy, dipping interfaces, or slowness moveout from artificially penalizing coherent traces during
+    statistical stacking, every trace is assigned to a 5-tuple group key:
+  </p>
+  <div class="formula">
+    <div class="eq-row">
+      <span>
+        group = (version, station, year<sub>UTC</sub>, &lfloor;(BAZ mod 360°) / &Delta;BAZ&rfloor;, &lfloor;<span class="math-var">p</span> / &Delta;<span class="math-var">p</span>&rfloor;)
+      </span>
+      <span class="eq-num">(4.7)</span>
+    </div>
+  </div>
+  <p>
+    Default bin widths are <code>&Delta;BAZ = 45°</code> (must evenly divide 360°) and <code>&Delta;p = 0.01 s/km</code>. Based on the number
+    of active (non-rejected) traces <em>n</em><sub>active</sub> with complete focus coverage, each group receives a readiness status:
+  </p>
+  <ul>
+    <li><strong><code>too_few</code> (<em>n</em><sub>active</sub> &lt; 3):</strong> No robust reference beam is computed; Stage-3 metrics (<code>SW</code>, <code>COR</code>, <code>RFQI</code>) are <code>NaN</code>.</li>
+    <li><strong><code>low_sample</code> (3 &le; <em>n</em><sub>active</sub> &le; 5):</strong> Reference beam is computed, but the UI displays a low-sample caution warning because small stacks can be dominated by 1–2 traces.</li>
+    <li><strong><code>ready</code> (<em>n</em><sub>active</sub> &ge; 6):</strong> Full statistical reliability for robust stacking and iterative pruning.</li>
+  </ul>
+
+  <h2>4.5 SEISPP <code>RobustSNR</code> Iterative Stacking &amp; Group Metrics</h2>
+  <p>
+    Within each eligible group, active radial traces are interpolated onto a common P-relative grid across the focus window,
+    yielding vectors <strong>d</strong><sub><em>i</em></sub> (<em>i</em> = 1, …, <em>m</em>). Following Pavlis &amp; Vernon (2010)
+    with <code>power = 1</code>, the initial unit reference <strong>b</strong><sup>(0)</sup> is the pointwise median normalized to unit
+    L<sub>2</sub> norm. Each iteration (up to <code>max_iter = 50</code>) updates:
+  </p>
+  <div class="formula">
+    <div class="eq-row">
+      <span>
+        <span class="math-var">a</span><sub>i</sub> = |&langle;<strong>d</strong><sub>i</sub>, <strong>b</strong>&rangle;|, &nbsp;&nbsp;
+        <strong>r</strong><sub>i</sub> = <strong>d</strong><sub>i</sub> &minus; <span class="math-var">a</span><sub>i</sub><strong>b</strong>, &nbsp;&nbsp;
+        <span class="math-var">w</span><sub>i</sub> = <span class="frac"><span><span class="math-var">a</span><sub>i</sub></span><span>max(‖<strong>d</strong><sub>i</sub>‖<sub>2</sub> ‖<strong>r</strong><sub>i</sub>‖<sub>2</sub>, &tau;<sub>w</sub>)</span></span>
+        &nbsp; (&tau;<sub>w</sub> = 10<sup>&minus;5</sup>)
+      </span>
+      <span class="eq-num">(4.8)</span>
+    </div>
+    <div class="eq-row">
+      <span>
+        <strong>b</strong><sub>raw</sub> = <span class="frac"><span>&sum; <span class="math-var">w</span><sub>i</sub><strong>d</strong><sub>i</sub></span><span>&sum; <span class="math-var">w</span><sub>i</sub></span></span>, &nbsp;&nbsp;
+        <strong>b</strong><sub>new</sub> = <span class="frac"><span>&sum; <span class="math-var">w</span><sub>i</sub><strong>d</strong><sub>i</sub></span><span>‖&sum; <span class="math-var">w</span><sub>i</sub><strong>d</strong><sub>i</sub>‖<sub>2</sub></span></span>, &nbsp;&nbsp;
+        <span class="math-var">n</span><sub>eff</sub> = <span class="frac"><span>(&sum; <span class="math-var">w</span><sub>i</sub>)<sup>2</sup></span><span>&sum; <span class="math-var">w</span><sub>i</sub><sup>2</sup></span></span>
+      </span>
+      <span class="eq-num">(4.9)</span>
+    </div>
+  </div>
+  <p>
+    Iteration stops once <code>iter &ge; 3</code> and <code>mean(|<strong>b</strong><sub>new</sub> &minus; <strong>b</strong>|) &le; 10<sup>&minus;6</sup></code>.
+    From the converged weights <em>w<sub>i</sub></em> (<code>SW_raw</code>) and raw-amplitude reference <strong>b</strong><sub>raw</sub>,
+    GUI4RFqc computes normalized stack weight (<code>SW</code>), signed zero-lag Pearson correlation (<code>COR</code>), and
+    Receiver Function Quality Index (<code>RFQI</code>):
+  </p>
+  <div class="formula">
+    <div class="eq-row">
+      <span>
+        SW<sub>i</sub> = <span class="frac"><span><span class="math-var">w</span><sub>i</sub></span><span>max<sub>j</sub> <span class="math-var">w</span><sub>j</sub></span></span>, &nbsp;&nbsp;
+        COR<sub>i</sub> = <span class="frac"><span>&langle;<strong>d</strong><sub>i</sub> &minus; <span style="text-decoration:overline;">d</span><sub>i</sub>, <strong>b</strong><sub>raw</sub> &minus; <span style="text-decoration:overline;">b</span><sub>raw</sub>&rangle;</span><span>‖<strong>d</strong><sub>i</sub> &minus; <span style="text-decoration:overline;">d</span><sub>i</sub>‖<sub>2</sub> ‖<strong>b</strong><sub>raw</sub> &minus; <span style="text-decoration:overline;">b</span><sub>raw</sub>‖<sub>2</sub></span></span> &isin; [&minus;1, 1]
+      </span>
+      <span class="eq-num">(4.10)</span>
+    </div>
+    <div class="eq-row">
+      <span>
+        RFQI<sub>raw, i</sub> =
+        { (SW<sub>i</sub> + COR<sub>i</sub> + <span class="math-var">F</span><sub>i</sub>) / 3 &nbsp;if SW<sub>i</sub>, COR<sub>i</sub>, <span class="math-var">F</span><sub>i</sub> &gt; 10<sup>&minus;12</sup>; &nbsp; 0 &nbsp;if finite &amp; any &le; 10<sup>&minus;12</sup> }
+      </span>
+      <span class="eq-num">(4.11a)</span>
+    </div>
+    <div class="eq-row">
+      <span>
+        RFQI<sub>i</sub> = <span class="frac"><span>RFQI<sub>raw, i</sub></span><span>max<sub>j</sub> RFQI<sub>raw, j</sub></span></span>
+        &nbsp; (0 if all finite RFQI<sub>raw, j</sub> = 0)
+      </span>
+      <span class="eq-num">(4.11b)</span>
+    </div>
+  </div>
+  <p>
+    Note that negative correlations are preserved in <code>COR</code> (allowing polarity-inverted traces to stand out visibly) while
+    triggering <code>RFQI = 0</code> so anti-correlated traces cannot receive a misleading positive composite score.
+  </p>
+
+  <h2>4.6 Display Gain Calibration &amp; Post-QC Positive-Peak Normalization</h2>
+  <p>
+    In the gather plot, all traces on a page share one common display gain (preventing noise-only traces from appearing artificially
+    large). In <code>auto</code> mode, the gain is set robustly from the 90th percentile of positive <code>PKA</code> values in the group:
+  </p>
+  <div class="formula">
+    <div class="eq-row">
+      <span><span class="math-var">G</span><sub>auto</sub> = <span class="frac"><span>0.43</span><span>Q<sub>90</sub>({PKA<sub>i</sub> &gt; 0})</span></span> &nbsp; [row height / RF unit]</span>
+      <span class="eq-num">(4.12)</span>
+    </div>
+  </div>
+  <p>
+    After QC is complete and accepted traces are exported to <code>accepted-rf.h5</code>, the standalone utility
+    <code>gui4rfqc-normalize</code> applies <strong><code>R_positive_peak_P_window_v2</code></strong>: for each accepted Z/R/T
+    triplet, a single positive scalar divisor <em>c</em> is extracted from the radial component inside the closed P window
+    <code>[-0.5, +1.5] s</code>, and all three components are divided by the same <em>c</em> (preserving Z:R:T amplitude ratios):
+  </p>
+  <div class="formula">
+    <div class="eq-row">
+      <span>
+        <span class="math-var">c</span> = max<sub><span class="math-var">t</span> &isin; [&minus;0.5, +1.5]</sub> <span class="math-var">R</span>(<span class="math-var">t</span>) &gt; 0,
+        &nbsp;&nbsp;&nbsp;&nbsp;
+        (<span class="math-var">Z</span>', <span class="math-var">R</span>', <span class="math-var">T</span>') = (<span class="math-var">Z</span>/<span class="math-var">c</span>, <span class="math-var">R</span>/<span class="math-var">c</span>, <span class="math-var">T</span>/<span class="math-var">c</span>)
+      </span>
+      <span class="eq-num">(4.13)</span>
+    </div>
+  </div>
+  <p>
+    Any triplet lacking a positive radial peak (<em>c</em> &le; 10<sup>&minus;12</sup>) or incomplete window fails loudly instead of silently
+    flipping polarity. After writing, the script performs an independent readback check confirming exact division, preserved scientific
+    attributes, and source file SHA-256 immutability.
+  </p>
+</section>
+
+<!-- ==================== CHAPTER 5 ==================== -->
+<section class="chapter" id="ch5">
+  <h1><span class="ch-num">5</span>Interactive GUI Operations Manual</h1>
+
+  <h2>5.1 Main Window Anatomy &amp; Layout</h2>
+  <p>
+    The GUI4RFqc main window organizes navigation, staged rules, synchronized waveform/metric plotting, and trace decisions into six
+    distinct regions (Figure 5.1). Every interactive table row corresponds 1-to-1 with the vertical trace row index in the gather.
+  </p>
+  <figure>
+    <img src="figures/ui_layout_en.svg" alt="GUI4RFqc Main Window Layout">
+    <figcaption><strong>Figure 5.1.</strong> Annotated anatomy of the GUI4RFqc main window: (1) Menu bar; (2) 5-D group selector bar &amp; Display/References controls; (3) Staged QC control bar; (4) Synchronized RF gather, stage metric scatter columns, and live group reference; (5) Sortable trace table with batch checkboxes and decision/popup buttons; (6) Pagination, display gain, Undo/Redo, and <code>Cutoff from selection…</code> footer.</figcaption>
+  </figure>
+
+  <h2>5.2 Five-Dimensional Group Navigation, View Modes &amp; Gather Display</h2>
+  <p>
+    Region 2 provides cascading dropdowns for <strong>Gaussian</strong> (<span class="kbd">G</span>), <strong>Station</strong> (<span class="kbd">S</span>),
+    <strong>Year</strong> (<span class="kbd">T</span>), <strong>BAZ</strong> (<span class="kbd">B</span>), and <strong>p (s/km)</strong> (<span class="kbd">P</span>).
+    Each dropdown displays only combinations populated by the loaded dataset and automatically updates downstream selectors. The
+    header summary line on the top right continuously reports <code>N</code> (total traces in group), <code>Live</code> (non-rejected
+    traces), <code>n_eff</code> (effective stack count), and convergence iteration count.
+  </p>
+  <p>
+    Two gather display modes are available via the <em>Display</em> selector:
+  </p>
+  <ul>
+    <li><strong><code>RF R</code> (Figure 5.2):</strong> Radial RF gather filled blue for positive lobes and red for negative lobes, aligned with stage-specific metric scatter columns on the right and the live <code>RobustSNR</code> radial reference beam underneath.</li>
+    <li><strong><code>RF ZRT</code> (Figure 5.3):</strong> Side-by-side Z, R, and T RF gathers rendered on a shared display gain, with Z, R, and T component references computed using the live radial <code>RobustSNR</code> weights on the common grid.</li>
+  </ul>
+  <figure>
+    <img src="figures/gather_r.png" alt="CN.ULM RF R Gather">
+    <figcaption><strong>Figure 5.2.</strong> Real <code>RF R</code> gather for <code>CN.ULM</code> (<code>RF0.5 · 2023 · BAZ 135–180° · p 0.04–0.05 s/km</code>, 12 traces) in the <code>Decon</code> stage. Row 9 (<code>ULM20230906234804</code>, <code>SNR1 = 9.46 dB</code>, <code>F = 0.989</code>) is highlighted in light blue. Notice the coherent positive Moho Ps arrival near 4.1 s and the polarity-inverted noisy trace in Row 3 (<code>ULM20230321173813</code>).</figcaption>
+  </figure>
+  <figure>
+    <img src="figures/gather_zrt.png" alt="CN.ULM RF ZRT Gather">
+    <figcaption><strong>Figure 5.3.</strong> <code>RF ZRT</code> three-component gather for the same <code>CN.ULM</code> group. High-quality traces exhibit narrow vertical Z spikes at 0 s, consistent Moho Ps pulses near 4.1 s on R, and minimal transverse T energy, whereas Row 3 displays strong anomalous negative T energy at 0 s.</figcaption>
+  </figure>
+
+  <h2>5.3 Staged QC Rules, Auto-Preview &amp; <code>Iterate Stat</code></h2>
+  <p>
+    Region 3 controls the active QC stage (<code>Decon</code>, <code>Trace</code>, <code>Stat</code>), rule application scope
+    (<code>Group</code> or <code>All</code>), and trace filter view (<code>All</code>, <code>Live</code>, <code>Unreviewed</code>,
+    <code>Excluded</code>). Clicking <em>Rules…</em> opens the stage-specific rule editor (Figure 5.4). Checking a metric activates its
+    threshold; leaving either <em>Minimum</em> or <em>Maximum</em> blank keeps that bound open.
+  </p>
+  <figure class="narrow">
+    <img src="figures/rules_dialog.svg" alt="Stage-specific Rules Dialog">
+    <figcaption><strong>Figure 5.4.</strong> Stage-specific <code>Rules…</code> editor (shown for <code>Decon</code>). Saved rules immediately drive non-destructive auto-preview highlighting without mutating any decision until explicitly applied.</figcaption>
+  </figure>
+  <p>
+    Whenever valid rules are enabled for the active stage, GUI4RFqc automatically computes a non-destructive <strong>auto-preview</strong>:
+    every live (unreviewed) trace matching a rejection rule is highlighted with a soft amber band in both the waveform gather and the
+    trace table (Figure 5.5), and the status bar displays exact hit counts across the current scope. Clicking <em>Apply preview</em> (or
+    pressing <span class="kbd">A</span>) commits those rejections as a single atomic undoable step. Already-<code>accepted</code> traces
+    are protected from rule overrides unless manually changed.
+  </p>
+  <figure>
+    <img src="figures/gather_preview.png" alt="CN.ULM Auto-Preview Highlighting">
+    <figcaption><strong>Figure 5.5.</strong> Live auto-preview highlighting in <code>Decon</code> stage on <code>CN.ULM</code> with an <code>SNR1</code> lower threshold enabled. Candidate rejections appear in amber across the gather and metric columns while the active selection remains highlighted in blue.</figcaption>
+  </figure>
+  <p>
+    Switching <em>Stage</em> to <code>Stat</code> replaces the scatter panels with <code>SW</code>, <code>COR</code>, and
+    <code>RFQI</code> (Figure 5.6). Clicking <em>Iterate Stat</em> executes a one-step or multi-step statistical pruning cycle: applying
+    active <code>Stat</code> rules, recomputing the <code>RobustSNR</code> reference beam over surviving traces, and refreshing
+    <code>SW</code>, <code>COR</code>, and <code>RFQI</code>.
+  </p>
+  <figure>
+    <img src="figures/gather_stat.png" alt="CN.ULM Stat Stage Gather">
+    <figcaption><strong>Figure 5.6.</strong> <code>Stat</code> stage display for <code>CN.ULM</code> showing <code>SW</code>, <code>COR</code>, and <code>RFQI</code>. The polarity-inverted outlier in Row 3 immediately collapses to <code>SW ≈ 0.02</code>, <code>COR = −0.41</code>, and <code>RFQI = 0.00</code>, cleanly separated from the 11 coherent traces.</figcaption>
+  </figure>
+
+  <h2>5.4 Reference Beams, Trace Details, Gaussian Compare &amp; Event Waveforms</h2>
+  <p>
+    Four dedicated non-modal inspection popups support deep diagnostic verification (press <span class="kbd">Q</span> inside any popup to close it):
+  </p>
+  <ul>
+    <li><strong>Group References (<em>References</em> button, Figure 5.7):</strong> Compares the <em>Initial</em> (dashed) and <em>Live</em> (filled) raw-amplitude and unit-amplitude reference beams on the focus window. When bin widths remain at default (45°, 0.01 s/km), both curves overlay directly so you can verify stack stability as outliers are removed.</li>
+    <li><strong>RF Details (<span class="kbd">D</span>, Figure 5.8):</strong> Two-tab popup showing (1) full <code>[-5, 85] s</code> Z/R/T RFs alongside pre-deconvolution filtered Z/R/T waveforms and the radial <code>SNR1</code>/<code>SNR2</code> window overlay, and (2) a complete tabular comparison of current vs. initial metrics and HDF5 metadata.</li>
+    <li><strong>Gaussian Compare (<span class="kbd">C</span>, Figure 5.9):</strong> Displays the exact same station–event triplet across <code>RF0.5</code> and <code>RF1.0</code> side by side on a shared unnormalized per-component amplitude scale, making frequency-dependent conversions and ringing artifacts immediately apparent.</li>
+    <li><strong>Event Waveforms (<span class="kbd">E</span>, Figure 5.10):</strong> Loads the corrected velocity SAC Z/N/E and pre-deconvolution filtered Z/R/T waveforms across <code>[-60, 85] s</code> with switchable detrending (<em>Linear detrend</em>, <em>Demean</em>, <em>Unprocessed</em>), amplitude scaling (<em>Per panel</em>, <em>Shared</em>), and multi-station scrolling layouts (<em>Overview</em>, <em>Compact</em>, <em>Comfortable</em>).</li>
+  </ul>
+
+  <figure class="narrow">
+    <img src="figures/references.png" alt="Group References Popup">
+    <figcaption><strong>Figure 5.7.</strong> <em>Group references</em> popup comparing Initial (dashed) vs. Live (filled) raw-amplitude and unit-amplitude beams for <code>CN.ULM</code> after removing Row 3. Because <code>RobustSNR</code> already strongly down-weighted Row 3 (<code>SW ≈ 0.017</code>), the Initial and Live beams remain tightly aligned.</figcaption>
+  </figure>
+
+  <figure>
+    <img src="figures/details.png" alt="Trace Details Popup">
+    <figcaption><strong>Figure 5.8.</strong> <em>Details</em> popup for representative high-SNR event <code>ULM20230906234804</code> (<code>RF0.5</code>): full <code>[-5, 85] s</code> Z/R/T receiver functions (left), pre-deconvolution filtered Z/R/T waveforms (right), and the shaded/hatched <code>SNR1</code> (9.46 dB) and <code>SNR2</code> (7.09 dB) windows on filtered R (bottom left).</figcaption>
+  </figure>
+
+  <figure>
+    <img src="figures/compare.png" alt="RF0.5 vs RF1.0 Compare Popup">
+    <figcaption><strong>Figure 5.9.</strong> <em>Compare</em> popup contrasting <code>RF0.5</code> (left) and <code>RF1.0</code> (right) for <code>ULM20230906234804</code> on a common unnormalized scale per component. The Moho Ps (~4.1 s) and crustal multiples PpPs (~14.2 s) and PsPs+PpSs (~18.3 s) sharpen cleanly at <code>a = 1.0</code>.</figcaption>
+  </figure>
+
+  <figure>
+    <img src="figures/event_waveforms.png" alt="Event Waveforms Popup">
+    <figcaption><strong>Figure 5.10.</strong> <em>Event waveforms</em> popup for <code>ULM20230906234804</code> comparing detrended corrected SAC Z/N/E (left) with pre-deconvolution rotated Z/R/T (right) over <code>[-60, 85] s</code> relative to theoretical P onset.</figcaption>
+  </figure>
+
+  <h2>5.5 Batch Selection, <code>Cutoff from selection…</code>, Undo/Redo &amp; Exports</h2>
+  <ul>
+    <li><strong>Single &amp; batch decisions:</strong> Click a row (or use <span class="kbd">↑</span>/<span class="kbd">↓</span>) and press <span class="kbd">Y</span> (Accept), <span class="kbd">N</span> (Reject), or click <em>Restore</em> (return to <code>unreviewed</code>). To act on multiple traces at once, click the leftmost <code>✓</code> checkbox column (or toggle <em>Select page (N)</em>); when one or more boxes are checked, <em>Accept</em>, <em>Reject</em>, and <em>Restore</em> apply atomically to all checked rows.</li>
+    <li><strong><code>Cutoff from selection…</code> (<span class="kbd">O</span>):</strong> Sort the group by any diagnostic metric (for example, click the <code>RFQI</code> or <code>SNR1</code> column header), select the boundary trace visually in the gather, and press <span class="kbd">O</span>. GUI4RFqc offers to reject all live traces ranked <em>above</em> or <em>below</em> the highlighted trace (inclusive or exclusive) in the current sort order—dramatically accelerating visual threshold selection.</li>
+    <li><strong>Editable windows &amp; bin widths (<em>Windows…</em>):</strong> Modify <code>focus_window</code>, Type 4/5/6 gates, <code>type6_duration_s</code>, <code>group_baz_width_deg</code>, and <code>group_slowness_width_s_per_km</code> with full validation; changes recompute metrics and are fully undoable.</li>
+    <li><strong>Undo / Redo &amp; Exports:</strong> Press <span class="kbd">J</span> to undo and <span class="kbd">U</span> to redo any decision, batch, rule apply, Stat iteration, or parameter change. Use <em>File → Save session</em> (<span class="kbd">Ctrl/Cmd+S</span>), <em>File → Export figure…</em>, <em>File → Export tables &amp; beams…</em>, and <em>File → Export accepted H5…</em> to generate archival products.</li>
+  </ul>
+</section>
+
+<!-- ==================== CHAPTER 6 ==================== -->
+<section class="chapter" id="ch6">
+  <h1><span class="ch-num">6</span>Command-Line Reference Manual</h1>
+  <p>
+    Installing GUI4RFqc registers five console entry points (all also runnable as <code>python -m &lt;module&gt;</code>), plus a public
+    demo-dataset builder script. Each command follows standard POSIX flag conventions and prints concise operational summaries.
+  </p>
+
+  <div class="cmd-card">
+    <div class="cmd-head">
+      <span class="cmd-name">gui4rfqc</span>
+      <span class="cmd-role">Launch interactive desktop QC application (<code>python -m gui4rfqc</code>)</span>
+    </div>
+    <div class="cmd-body">
+      <p><strong>Synopsis:</strong> <code>gui4rfqc [--root DIR] [--version {RF0.5,RF1.0} ...] [--stations STA ...] [--manifest FILE] [--waveform-root DIR] [--canonical CSV] [--session JSON] [--page-size N] [--selftest]</code></p>
+      <p><strong>Key Options:</strong> <code>--root</code> defaults to bundled <code>example_data/</code>; <code>--version</code> may be repeated to filter Gaussian widths; <code>--session</code> sets the JSON session path (must reside outside <code>RF0.5/</code> and <code>RF1.0/</code>); <code>--selftest</code> opens, renders one page, validates all widgets, and exits cleanly with status 0.</p>
+      <p><strong>Shell Wrapper:</strong> <code>./scripts/run_gui.sh [ARGS...]</code> auto-detects an environment with Tk + scientific libraries (or respects <code>GUI4RFQC_PYTHON=/path/to/python</code>).</p>
+    </div>
+  </div>
+
+  <div class="cmd-card">
+    <div class="cmd-head">
+      <span class="cmd-name">gui4rfqc-cli</span>
+      <span class="cmd-role">Headless baseline QC export (<code>python -m gui4rfqc.cli</code>)</span>
+    </div>
+    <div class="cmd-body">
+      <p><strong>Synopsis:</strong> <code>gui4rfqc-cli --root DIR --output DIR [--versions RF0.5 RF1.0] [--stations STA ...]</code></p>
+      <p><strong>Function:</strong> Loads read-only RF archives, computes all initial Decon/Trace/Stat metrics and <code>RobustSNR</code> group beams without opening a window, exports all 9 audit files into <code>--output</code>, and prints record/group/convergence counts.</p>
+    </div>
+  </div>
+
+  <div class="cmd-card">
+    <div class="cmd-head">
+      <span class="cmd-name">gui4rfqc-batch</span>
+      <span class="cmd-role">Parallel multi-Gaussian RF computation (<code>python -m gui4rfqc.pipeline.run_rf_batch</code>)</span>
+    </div>
+    <div class="cmd-body">
+      <p><strong>Synopsis:</strong> <code>gui4rfqc-batch [--manifest FILE] [--waveform-root DIR] [--output-root DIR] [--gauss 0.5 1.0] [--workers N] [--stations STA ...] [--events EID ...] [--limit-events N] [--canonical CSV] [--progress-every N]</code></p>
+      <p><strong>Function:</strong> Dispatches station × Gaussian jobs across worker processes (pinning BLAS thread counts to 1 per worker), writes <code>RF0.5/</code> and <code>RF1.0/</code> HDF5/CSV pairs, and records <code>rf_batch_config.json</code>, <code>rf_batch_progress.jsonl</code>, and <code>rf_batch_summary.json</code>.</p>
+    </div>
+  </div>
+
+  <div class="cmd-card">
+    <div class="cmd-head">
+      <span class="cmd-name">gui4rfqc-rf</span>
+      <span class="cmd-role">Single-Gaussian station RF calculator (<code>python -m gui4rfqc.pipeline.run_sta_rf</code>)</span>
+    </div>
+    <div class="cmd-body">
+      <p><strong>Synopsis:</strong> <code>gui4rfqc-rf [--stations STA ...] [--data-dir DIR] [--waveform-root DIR] [--output-dir DIR] [--gauss 0.5] [--freqmin 0.05] [--freqmax 1.0] [--stime -5.0] [--etime 85.0] [--canonical CSV]</code></p>
+      <p><strong>Function:</strong> Processes individual station manifest files <code>waveform4rf_&lt;STA&gt;.dat</code> into Schema 5.0 unnormalized <code>rf.&lt;STA&gt;.h5</code> and <code>info.&lt;STA&gt;.csv</code> outputs with complete SNR1/SNR2 and deconvolution residual diagnostics.</p>
+    </div>
+  </div>
+
+  <div class="cmd-card">
+    <div class="cmd-head">
+      <span class="cmd-name">gui4rfqc-normalize</span>
+      <span class="cmd-role">Post-QC positive-peak normalization (<code>python -m gui4rfqc.pipeline.normalize_accepted_rf</code>)</span>
+    </div>
+    <div class="cmd-body">
+      <p><strong>Synopsis:</strong> <code>gui4rfqc-normalize (--input SRC.h5 --output DST.h5 | --directory DIR) [--window-start -0.5] [--window-end 1.5] [--minimum-factor 1e-12] [--exclude-identities JSON]</code></p>
+      <p><strong>Function:</strong> Applies <code>R_positive_peak_P_window_v2</code> to either a combined GUI-exported <code>accepted-rf.h5</code> (via <code>--input</code>/<code>--output</code>) or a pair of <code>accept_rf005.h5</code>/<code>accept_rf010.h5</code> files (via <code>--directory</code>), writing normalized HDF5, <code>.manifest.csv</code>, and readback-verified <code>.validation.json</code>.</p>
+    </div>
+  </div>
+
+  <div class="cmd-card">
+    <div class="cmd-head">
+      <span class="cmd-name">scripts/prepare_ulm_demo.py</span>
+      <span class="cmd-role">Reproducible public <code>CN.ULM</code> demo dataset builder</span>
+    </div>
+    <div class="cmd-body">
+      <p><strong>Synopsis:</strong> <code>python scripts/prepare_ulm_demo.py [--output-root example_data] [--start 2023-01-01T00:00:00] [--end 2024-12-31T23:59:59] [--min-magnitude 5.6] [--channel-priority HH?,BH?] [--target-events 32]</code></p>
+      <p><strong>Function:</strong> Queries USGS FDSN for balanced teleseismic events and EarthScope/IRIS FDSN for public <code>CN.ULM</code> broadband waveforms, removes instrument response to velocity, resamples onto a 20 Hz origin grid, and invokes <code>run_rf_batch</code> to rebuild <code>example_data/</code> from scratch.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== CHAPTER 7 ==================== -->
+<section class="chapter" id="ch7">
+  <h1><span class="ch-num">7</span>Worked Example: End-to-End QC on Station CN.ULM</h1>
+  <p>
+    This chapter walks through a complete quality-control session using the bundled <code>example_data/</code> archive from station
+    <strong>CN.ULM</strong> (Superior Province, Canadian Shield). Table 7.1 summarizes all eight 5-D groups created upon loading the
+    62 unnormalized RF records (31 in <code>RF0.5</code> and 31 in <code>RF1.0</code>).
+  </p>
+
+  <table class="data">
+    <thead>
+      <tr>
+        <th>Gaussian</th>
+        <th>Year</th>
+        <th>BAZ Bin</th>
+        <th>p Bin (s/km)</th>
+        <th class="num">N</th>
+        <th>Status</th>
+        <th class="num">Initial <em>n</em><sub>eff</sub></th>
+        <th class="num">Stack Iter</th>
+        <th>Interpretation</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="hl-good">
+        <td class="mono">RF0.5</td><td class="num">2023</td><td>135–180°</td><td>0.04–0.05</td><td class="num">12</td>
+        <td><code>ready</code></td><td class="num">7.10</td><td class="num">6</td><td>Flagship South American subduction bin</td>
+      </tr>
+      <tr class="hl-good">
+        <td class="mono">RF0.5</td><td class="num">2024</td><td>135–180°</td><td>0.07–0.08</td><td class="num">11</td>
+        <td><code>ready</code></td><td class="num">7.89</td><td class="num">8</td><td>Central American / Caribbean bin</td>
+      </tr>
+      <tr class="hl-warn">
+        <td class="mono">RF0.5</td><td class="num">2023</td><td>315–360°</td><td>0.05–0.06</td><td class="num">5</td>
+        <td><code>low_sample</code></td><td class="num">3.75</td><td class="num">40</td><td>Kuril–Japan bin (review visually)</td>
+      </tr>
+      <tr class="hl-warn">
+        <td class="mono">RF0.5</td><td class="num">2023</td><td>0–45°</td><td>0.04–0.05</td><td class="num">3</td>
+        <td><code>low_sample</code></td><td class="num">1.00</td><td class="num">46</td><td>2023 Türkiye sequence (<em>n</em><sub>eff</sub> &lt; 2 warning)</td>
+      </tr>
+      <tr class="hl-good">
+        <td class="mono">RF1.0</td><td class="num">2023</td><td>135–180°</td><td>0.04–0.05</td><td class="num">12</td>
+        <td><code>ready</code></td><td class="num">8.45</td><td class="num">7</td><td>High-frequency counterpart of flagship bin</td>
+      </tr>
+      <tr class="hl-good">
+        <td class="mono">RF1.0</td><td class="num">2024</td><td>135–180°</td><td>0.07–0.08</td><td class="num">11</td>
+        <td><code>ready</code></td><td class="num">8.51</td><td class="num">6</td><td>High-frequency Central America bin</td>
+      </tr>
+      <tr class="hl-warn">
+        <td class="mono">RF1.0</td><td class="num">2023</td><td>315–360°</td><td>0.05–0.06</td><td class="num">5</td>
+        <td><code>low_sample</code></td><td class="num">3.98</td><td class="num">16</td><td>Low-sample Kuril–Japan bin</td>
+      </tr>
+      <tr class="hl-warn">
+        <td class="mono">RF1.0</td><td class="num">2023</td><td>0–45°</td><td>0.04–0.05</td><td class="num">3</td>
+        <td><code>low_sample</code></td><td class="num">1.00</td><td class="num">50</td><td>Hit iteration limit; inspect manually</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>Walkthrough on Flagship Group <code>RF0.5 · ULM · 2023 · 135–180° · 0.04–0.05 s/km</code></h2>
+  <p>
+    Table 7.2 lists the initial computed metrics for all 12 traces in the flagship <code>RF0.5</code> group, illustrating how the
+    three QC stages work together in practice.
+  </p>
+
+  <table class="data">
+    <thead>
+      <tr>
+        <th>Event ID</th>
+        <th class="num">SNR1 (dB)</th>
+        <th class="num">SNR2 (dB)</th>
+        <th class="num">&epsilon;</th>
+        <th class="num"><em>F</em></th>
+        <th class="num">PKA</th>
+        <th>T4 / T5 / T6</th>
+        <th class="num">SW</th>
+        <th class="num">COR</th>
+        <th class="num">RFQI</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="hl-good"><td class="mono">ULM20230906234804</td><td class="num">9.46</td><td class="num">7.09</td><td class="num">0.011</td><td class="num">0.989</td><td class="num">0.410</td><td>Clear / Clear / Clear</td><td class="num">0.700</td><td class="num">0.991</td><td class="num">0.902</td></tr>
+      <tr class="hl-good"><td class="mono">ULM20230805072006</td><td class="num">5.57</td><td class="num">8.58</td><td class="num">0.023</td><td class="num">0.977</td><td class="num">0.371</td><td>Clear / Clear / Clear</td><td class="num">1.000</td><td class="num">0.995</td><td class="num">1.000</td></tr>
+      <tr class="hl-good"><td class="mono">ULM20231031123343</td><td class="num">5.15</td><td class="num">4.93</td><td class="num">0.074</td><td class="num">0.926</td><td class="num">0.468</td><td>Clear / Clear / Clear</td><td class="num">0.643</td><td class="num">0.991</td><td class="num">0.861</td></tr>
+      <tr class="hl-good"><td class="mono">ULM20230120220939</td><td class="num">4.68</td><td class="num">4.48</td><td class="num">0.074</td><td class="num">0.926</td><td class="num">0.343</td><td>Clear / Clear / Clear</td><td class="num">0.502</td><td class="num">0.973</td><td class="num">0.808</td></tr>
+      <tr class="hl-warn"><td class="mono">ULM20230124183658</td><td class="num">3.97</td><td class="num">6.45</td><td class="num">0.094</td><td class="num">0.906</td><td class="num">0.593</td><td>Clear / Clear / <strong>Hit</strong></td><td class="num">0.155</td><td class="num">0.934</td><td class="num">0.672</td></tr>
+      <tr><td class="mono">ULM20230322160034</td><td class="num">3.76</td><td class="num">3.46</td><td class="num">0.174</td><td class="num">0.826</td><td class="num">0.370</td><td>Clear / Clear / Clear</td><td class="num">0.304</td><td class="num">0.970</td><td class="num">0.707</td></tr>
+      <tr><td class="mono">ULM20230330173308</td><td class="num">3.42</td><td class="num">2.28</td><td class="num">0.051</td><td class="num">0.949</td><td class="num">0.465</td><td>Clear / Clear / Clear</td><td class="num">0.207</td><td class="num">0.939</td><td class="num">0.705</td></tr>
+      <tr><td class="mono">ULM20230709171133</td><td class="num">2.47</td><td class="num">1.66</td><td class="num">0.283</td><td class="num">0.717</td><td class="num">0.391</td><td>Clear / Clear / Clear</td><td class="num">0.276</td><td class="num">0.933</td><td class="num">0.648</td></tr>
+      <tr class="hl-warn"><td class="mono">ULM20230915180739</td><td class="num">0.88</td><td class="num">&minus;1.10</td><td class="num">0.277</td><td class="num">0.723</td><td class="num">0.344</td><td>Clear / Clear / Clear</td><td class="num">0.172</td><td class="num">0.867</td><td class="num">0.593</td></tr>
+      <tr class="hl-bad"><td class="mono">ULM20230823142243</td><td class="num">&minus;0.09</td><td class="num">2.16</td><td class="num">0.314</td><td class="num">0.686</td><td class="num">0.444</td><td>Clear / Clear / Clear</td><td class="num">0.092</td><td class="num">0.717</td><td class="num">0.503</td></tr>
+      <tr class="hl-bad"><td class="mono">ULM20231010001317</td><td class="num">&minus;1.37</td><td class="num">0.83</td><td class="num">0.442</td><td class="num">0.558</td><td class="num">0.336</td><td>Clear / Clear / Clear</td><td class="num">0.091</td><td class="num">0.713</td><td class="num">0.458</td></tr>
+      <tr class="hl-bad"><td class="mono">ULM20230321173813</td><td class="num">&minus;0.54</td><td class="num">&minus;1.42</td><td class="num">0.485</td><td class="num">0.515</td><td class="num">0.437</td><td>Clear / Clear / Clear</td><td class="num">0.017</td><td class="num">&minus;0.414</td><td class="num">0.000</td></tr>
+    </tbody>
+  </table>
+
+  <ol>
+    <li><strong>Stage 1 (Decon):</strong> Set <code>SNR1 &ge; 1.0 dB</code> and <code>F &ge; 0.70</code> in <em>Rules…</em>. Auto-preview flags the three noisy low-SNR events (<code>ULM20230321173813</code>, <code>ULM20231010001317</code>, <code>ULM20230823142243</code>) plus borderline <code>ULM20230915180739</code>. Press <span class="kbd">D</span> on <code>ULM20230321173813</code> to verify its noisy pre-decon radial waveform and reversed P onset, then press <span class="kbd">A</span> to reject the previewed traces.</li>
+    <li><strong>Stage 2 (Trace):</strong> Switch to <code>Trace</code>. Notice <code>ULM20230124183658</code> triggers a <code>Type 6</code> flag due to a broad positive offset across <code>[2, 10] s</code>, even though its <code>SNR1 = 3.97 dB</code> and <code>COR = 0.934</code> look healthy. Inspect it with <span class="kbd">C</span> (<code>RF0.5</code> vs. <code>RF1.0</code>) to decide whether to retain or reject it—demonstrating why interactive review outperforms blind automation.</li>
+    <li><strong>Stage 3 (Stat):</strong> Switch to <code>Stat</code> and click <em>Iterate Stat</em>. The remaining 7–8 high-quality traces all exhibit <code>COR &gt; 0.93</code> and form a razor-sharp reference beam with direct P at 0.0 s and Superior Province Moho Ps at 4.1 s. Check <em>Select page</em> and press <span class="kbd">Y</span> to mark surviving traces <code>accepted</code>.</li>
+    <li><strong>Export &amp; Normalize:</strong> Run <em>File → Export tables &amp; beams…</em> and <em>File → Export accepted H5…</em> to save <code>accepted-rf.h5</code>, then execute <code>gui4rfqc-normalize --input accepted-rf.h5 --output accepted-rf-norm.h5</code> and inspect the resulting <code>.validation.json</code> audit report.</li>
+  </ol>
+</section>
+
+<!-- ==================== CHAPTER 8 ==================== -->
+<section class="chapter" id="ch8">
+  <h1><span class="ch-num">8</span>Keyboard Shortcuts &amp; Troubleshooting Reference</h1>
+
+  <h2>8.1 Keyboard Shortcuts</h2>
+  <p>
+    Single-key shortcuts remain active whenever focus is outside text-entry widgets and no modifier key (Ctrl/Cmd/Alt/Option) is
+    held, so typing into rule inputs or using OS copy/paste never triggers accidental trace decisions.
+  </p>
+
+  <div class="two-col">
+    <table class="data">
+      <thead><tr><th>Key</th><th>Action (Main Window)</th></tr></thead>
+      <tbody>
+        <tr><td><span class="kbd">Y</span></td><td>Accept highlighted trace (or all checked rows)</td></tr>
+        <tr><td><span class="kbd">N</span></td><td>Reject highlighted trace (or all checked rows)</td></tr>
+        <tr><td><span class="kbd">A</span></td><td>Apply current yellow rule auto-preview</td></tr>
+        <tr><td><span class="kbd">O</span></td><td>Open <code>Cutoff from selection…</code> dialog</td></tr>
+        <tr><td><span class="kbd">J</span> / <span class="kbd">U</span></td><td>Undo / Redo last action</td></tr>
+        <tr><td><span class="kbd">↑</span> / <span class="kbd">↓</span></td><td>Move highlight to previous / next trace</td></tr>
+        <tr><td><span class="kbd">Ctrl/Cmd+S</span></td><td>Save <code>session.json</code> immediately</td></tr>
+      </tbody>
+    </table>
+
+    <table class="data">
+      <thead><tr><th>Key</th><th>Action (Navigation &amp; Popups)</th></tr></thead>
+      <tbody>
+        <tr><td><span class="kbd">G</span> / <span class="kbd">S</span></td><td>Cycle Gaussian version / Station</td></tr>
+        <tr><td><span class="kbd">T</span> / <span class="kbd">B</span> / <span class="kbd">P</span></td><td>Cycle Year / BAZ bin / Slowness bin</td></tr>
+        <tr><td><span class="kbd">D</span></td><td>Open <code>Details</code> popup (Z/R/T + SNR windows)</td></tr>
+        <tr><td><span class="kbd">C</span></td><td>Open <code>Compare</code> popup (<code>RF0.5</code> vs. <code>RF1.0</code>)</td></tr>
+        <tr><td><span class="kbd">E</span></td><td>Open <code>Event waveforms</code> popup (SAC ZNE vs. ZRT)</td></tr>
+        <tr><td><span class="kbd">Q</span></td><td>Close active popup window (never closes main window)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>8.2 Diagnostic Warnings &amp; Troubleshooting</h2>
+  <table class="data">
+    <thead>
+      <tr>
+        <th style="width:27%;">Message / Symptom</th>
+        <th style="width:34%;">Root Cause</th>
+        <th style="width:39%;">Recommended Resolution</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="mono">group_status = too_few</td>
+        <td>Fewer than 3 active traces with complete focus-window coverage in the 5-D bin.</td>
+        <td>Widen <code>group_baz_width_deg</code> (e.g., 90°) or <code>group_slowness_width_s_per_km</code> via <em>Windows…</em>, or review traces visually using Decon/Trace metrics.</td>
+      </tr>
+      <tr>
+        <td class="mono">group_status = low_sample<br>effective_n &lt; 2</td>
+        <td>3–5 active traces in bin, or one high-weight trace dominates the stack weights.</td>
+        <td>Inspect traces individually with <span class="kbd">D</span> and <span class="kbd">E</span> rather than relying solely on <code>SW</code>/<code>RFQI</code> cutoffs.</td>
+      </tr>
+      <tr>
+        <td class="mono">nonconverged (iter = 50)</td>
+        <td><code>RobustSNR</code> oscillated between two competing waveform modes in a small or bimodal bin.</td>
+        <td>Reject clear outliers in <code>Decon</code>/<code>Trace</code> stages first, then click <em>Iterate Stat</em>; convergence normally occurs within 5–10 iterations.</td>
+      </tr>
+      <tr>
+        <td class="mono">Corrected SAC unavailable</td>
+        <td><code>--manifest</code> or <code>--waveform-root</code> does not point to the event's SAC files.</td>
+        <td>Pass <code>--manifest</code> and <code>--waveform-root</code> explicitly at startup. RF gather and Stat QC continue to work even without SAC files.</td>
+      </tr>
+      <tr>
+        <td class="mono">Export location inside RF input directories</td>
+        <td>Attempted to save <code>session.json</code> or export files inside <code>RF0.5/</code> or <code>RF1.0/</code>.</td>
+        <td>Choose a separate output folder (e.g., <code>results/</code> or <code>qc_exports/</code>) to preserve input immutability.</td>
+      </tr>
+      <tr>
+        <td class="mono">no positive R peak in normalization window</td>
+        <td>An accepted trace has <code>max(R) &le; 0</code> in <code>[-0.5, +1.5] s</code> during <code>gui4rfqc-normalize</code>.</td>
+        <td>Return to GUI4RFqc, inspect the offending trace (likely a polarity-inverted Type 4 trace), reject it, re-export, and re-run normalization.</td>
+      </tr>
+      <tr>
+        <td class="mono">cannot import Tk / _tkinter</td>
+        <td>Python installation lacks Tcl/Tk GUI bindings.</td>
+        <td>Install <code>python3-tk</code> (Linux) or use Conda/Miniforge/Homebrew Python with Tk, and set <code>GUI4RFQC_PYTHON</code> if using <code>scripts/run_gui.sh</code>.</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ==================== APPENDIX A ==================== -->
+<section class="chapter" id="appa">
+  <h1><span class="ch-num">A</span>Scientific References, Citation &amp; License</h1>
+
+  <h2>A.1 Core Scientific References</h2>
+  <ol>
+    <li><strong>Yang, X., Pavlis, G. L., &amp; Wang, Y. (2016).</strong> A Quality Control Method for Teleseismic P-Wave Receiver Functions. <em>Bulletin of the Seismological Society of America</em>, 106(5), 1948–1962. DOI: <code>10.1785/0120150347</code>. Reference prototype: <code>https://github.com/xtyangpsp/RFeditor</code>.</li>
+    <li><strong>Pavlis, G. L., &amp; Vernon, F. L. (2010).</strong> Array processing of teleseismic body waves with the USArray. <em>Computers &amp; Geosciences</em>, 36(7), 910–920. DOI: <code>10.1016/j.cageo.2009.10.008</code> (SEISPP <code>RobustSNR</code> stacking algorithm).</li>
+    <li><strong>Ligorria, J. P., &amp; Ammon, C. J. (1999).</strong> Iterative deconvolution and receiver-function estimation. <em>Bulletin of the Seismological Society of America</em>, 89(5), 1395–1400. DOI: <code>10.1785/BSSA0890051395</code>.</li>
+    <li><strong>Eulenfeld, T. (2020).</strong> <code>rf</code>: Receiver function calculation in seismology. <em>Journal of Open Source Software</em>, 5(48), 1808. DOI: <code>10.21105/joss.01808</code>.</li>
+    <li><strong>Beyreuther, M., Barsch, R., Krischer, L., Megies, T., Behr, Y., &amp; Wassermann, J. (2010).</strong> ObsPy: A Python Toolbox for Seismology. <em>Seismological Research Letters</em>, 81(3), 530–533.</li>
+    <li><strong>Natural Resources Canada (1975).</strong> Canadian National Seismograph Network (CNSN), Network Code <code>CN</code>, Station <code>ULM</code> (Lac du Bonnet, Manitoba). International Federation of Digital Seismograph Networks (FDSN). DOI: <code>10.7914/SN/CN</code>. Waveforms accessed via EarthScope Consortium SAGE FDSN web services; event catalog via USGS ComCat.</li>
+  </ol>
+
+  <h2>A.2 Suggested Citation</h2>
+  <p>If you use GUI4RFqc in published research, please cite Yang et al. (2016), Pavlis &amp; Vernon (2010), Ligorria &amp; Ammon (1999), and this software repository:</p>
+  <pre><code>@software{gui4rfqc2026,
+  author  = {CocoBot1991},
+  title   = {GUI4RFqc: Interactive Quality Control and Processing Pipeline for Teleseismic P-Wave Receiver Functions},
+  version = {1.0.0},
+  year    = {2026},
+  url     = {https://github.com/CocoBot1991/GUI4RFqc},
+  license = {MIT}
+}</code></pre>
+
+  <h2>A.3 MIT License</h2>
+  <p>
+    Copyright &copy; 2026 CocoBot1991. Permission is hereby granted, free of charge, to any person obtaining a copy of this software
+    and associated documentation files, to deal in the Software without restriction, including without limitation the rights to use,
+    copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, subject to the conditions in the
+    repository <code>LICENSE</code> file. The software is provided "as is", without warranty of any kind.
+  </p>
+</section>
+
+</body>
+</html>

@@ -1,0 +1,28 @@
+{
+  "jobs": [
+    {
+      "gauss": 0.5,
+      "station": "ULM",
+      "groups": 31,
+      "traces": 93,
+      "status": {
+        "ok": 31
+      },
+      "seconds": 2.75
+    },
+    {
+      "gauss": 1.0,
+      "station": "ULM",
+      "groups": 31,
+      "traces": 93,
+      "status": {
+        "ok": 31
+      },
+      "seconds": 2.79
+    }
+  ],
+  "failures": [],
+  "complete": true,
+  "schema_version": "5.0",
+  "provenance_id": "cc47aa60fc90df94072e96f2f6b7b13eb2dd8f7cf5c60e34cb83503c025fe3c9"
+}

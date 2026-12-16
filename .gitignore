@@ -1,0 +1,24 @@
+# Python artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.venv/
+venv/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Local runtime QC sessions & temporary exports
+results/
+*.tmp
+*.h5.tmp
+.rf.*.h5
+example_data/mseed_tmp/
+example_data/sessions/

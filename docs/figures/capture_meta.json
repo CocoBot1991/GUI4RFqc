@@ -1,0 +1,18 @@
+{
+  "group": "[\"RF0.5\",\"ULM\",2023,3,4]",
+  "station": "ULM",
+  "year": 2023,
+  "baz_range": "135–180°",
+  "p_range": "0.04–0.05 s/km",
+  "n_total": 12,
+  "n_active": 12,
+  "effective_n": 7.096820653003229,
+  "representative_event": "ULM20230906234804",
+  "representative_snr1": 9.46139530358111,
+  "representative_snr2": 7.09034573448122,
+  "representative_f": 0.9891089935028718,
+  "representative_rfqi": 0.9020040615977019,
+  "total_records": 62,
+  "total_groups": 8,
+  "usable_groups": 8
+}

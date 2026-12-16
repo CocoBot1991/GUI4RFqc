@@ -1,0 +1,8 @@
+numpy>=1.26
+scipy>=1.11
+pandas>=2.1
+h5py>=3.10
+matplotlib>=3.8
+obspy>=1.4
+rf>=1.1
+tqdm>=4.66
