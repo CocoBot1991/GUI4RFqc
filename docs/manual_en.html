@@ -1103,10 +1103,11 @@ ULM20230906234804/ULM20230906234804.CN.ULM.--.HHE.sac</code></pre>
   </figure>
   <p>
     Whenever valid rules are enabled for the active stage, GUI4RFqc automatically computes a non-destructive <strong>auto-preview</strong>:
-    every live (unreviewed) trace matching a rejection rule is highlighted with a soft amber band in both the waveform gather and the
-    trace table (Figure 5.5), and the status bar displays exact hit counts across the current scope. Clicking <em>Apply preview</em> (or
-    pressing <span class="kbd">A</span>) commits those rejections as a single atomic undoable step. Already-<code>accepted</code> traces
-    are protected from rule overrides unless manually changed.
+    every active (unreviewed or accepted) trace matching a rejection rule is highlighted with a soft amber band in both the waveform gather and the
+    trace table (Figure 5.5), and the status bar displays exact hit counts across the current scope. Accepted traces are therefore re-checked
+    when rules change. Clicking <em>Apply preview</em> (or pressing <span class="kbd">A</span>) commits those rejections as a single atomic
+    undoable step; accepted traces that match are changed to <code>rejected</code>. Only traces already marked <code>rejected</code> are
+    omitted from previews until they are restored.
   </p>
   <figure>
     <img src="figures/gather_preview.png" alt="CN.ULM Auto-Preview Highlighting">

@@ -353,9 +353,10 @@ class ShortcutTests(GuiTestCase):
         accepted = app.selected
         press(app, "y")
         self.wait(app)
-        check_hits(len(ABC) + len(DEF) - 1)
-        self.assertNotIn(accepted, app.previewed.hits)
+        check_hits(len(ABC) + len(DEF))
+        self.assertIn(accepted, app.previewed.hits)
         hits = set(app.previewed.hits)
+        states_before_keys = dict(app.session.states)
         for widget, state in (
             (ttk.Entry(app), 0),
             (app.scope, 0),
@@ -363,7 +364,8 @@ class ShortcutTests(GuiTestCase):
             (app.tree, app.blocked_state & ~0x4),
         ):
             self.assertIsNone(app._key(SimpleNamespace(keysym="a", widget=widget, state=state)))
-        self.assertTrue(all(app.session.states[item].state == "unreviewed" for item in hits))
+        self.assertEqual(app.session.states, states_before_keys)
+        self.assertEqual(app.session.states[accepted].state, "accepted")
 
         app.geometry("+4000+4000")
         app.deiconify()
@@ -376,7 +378,7 @@ class ShortcutTests(GuiTestCase):
         self.assertTrue(app.unsaved)
         self.assertTrue(app.status.get().startswith("Session save failed · test save failure"))
         self.assertEqual({item for item, choice in app.session.states.items() if choice.state == "rejected"}, hits)
-        self.assertEqual(app.session.states[accepted].state, "accepted")
+        self.assertEqual(app.session.states[accepted].state, "rejected")
         check_hits(0)
         press(app, "A")
         app.apply_button.invoke()
@@ -410,7 +412,10 @@ class ShortcutTests(GuiTestCase):
         self.assertIsNone(app.previewed)
         self.assertTrue(app.apply_button.instate(["disabled"]))
         self.assertTrue(all("preview" not in app.tree.item(item, "tags") for item in app.page_ids))
-        self.assertTrue(all(app.session.states[item].state == "unreviewed" for item in hits))
+        self.assertTrue(
+            all(app.session.states[item].state == "unreviewed" for item in hits if item != accepted)
+        )
+        self.assertEqual(app.session.states[accepted].state, "accepted")
 
     def test_invalid_saved_rules_do_not_apply(self):
         from gui4rfqc.data import load_dataset

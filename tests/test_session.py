@@ -84,7 +84,7 @@ class SessionTests(unittest.TestCase):
         self.session = Session(self.dataset)
         self.ids = [rid for rid, record in self.dataset.records.items() if record.version == "RF0.5"]
 
-    def test_preview_exact_once_manual_override_and_restore(self):
+    def test_preview_exact_once_and_rechecks_accepted(self):
         first, second, third, fourth = self.ids
         self.assertEqual(self.session.states[first], Decision())
         self.assertEqual(self.session.metrics.at[first, "n_active"], 4)
@@ -95,20 +95,27 @@ class SessionTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "expired"):
             self.session.apply(preview)
         preview = self.session.preview({"SNR1": {"min": 13, "max": 18}}, self.ids)
-        self.assertEqual(set(preview.hits), {third, fourth})
-        self.assertEqual(self.session.apply(preview), 2)
+        self.assertEqual(set(preview.hits), {first, third, fourth})
+        self.assertEqual(self.session.apply(preview), 3)
         with self.assertRaisesRegex(ValueError, "expired"):
             self.session.apply(preview)
-        self.assertEqual(self.session.states[first].reason, "clear Ps")
+        self.assertEqual(self.session.states[first].state, "rejected")
+        self.assertIn("SNR1", self.session.states[first].reason)
         self.assertTrue(np.isnan(self.session.metrics.at[second, "RFQI"]))
         self.assertTrue(np.isfinite(self.session.baseline.at[second, "RFQI"]))
         previous_reason = self.session.states[third].reason
         self.session.set_state(third, "unreviewed")
+        self.assertTrue(np.isnan(self.session.metrics.at[second, "RFQI"]))
+        self.session.set_state(first, "accepted", "manually restored")
         self.assertTrue(np.isfinite(self.session.metrics.at[second, "RFQI"]))
+        self.assertTrue(self.session.undo())
+        self.assertTrue(np.isnan(self.session.metrics.at[second, "RFQI"]))
         self.assertTrue(self.session.undo())
         self.assertEqual(self.session.states[third].reason, previous_reason)
         self.assertTrue(self.session.redo())
         self.assertEqual(self.session.states[third], Decision())
+        self.assertTrue(self.session.redo())
+        self.assertEqual(self.session.states[first].state, "accepted")
 
     def test_iteration_and_param_undo(self):
         preview = self.session.preview({"COR": {"min": 1.1}}, self.ids)

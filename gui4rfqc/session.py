@@ -144,6 +144,7 @@ class Decision:
 
     @property
     def override(self):
+        """Legacy export flag for a manual acceptance; it is not a rule exemption."""
         return self.source == "manual" and self.state == "accepted"
 
 
@@ -416,7 +417,9 @@ class Session:
         frame = self.metrics if stage == "current" else self.baseline
         scope = self._ids(ids)
         active = [rid for rid in scope if self.states[rid].state != "rejected"]
-        eligible = tuple(rid for rid in active if not self.states[rid].override)
+        # A manual acceptance is a review state, not an exemption from later
+        # rule checks: accepted traces must be re-evaluated as rules change.
+        eligible = tuple(active)
         hits = {}
         values = {}
         for metric, pairs in conditions.items():

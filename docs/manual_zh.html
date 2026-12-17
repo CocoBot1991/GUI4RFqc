@@ -995,7 +995,7 @@ ULM20230906234804/ULM20230906234804.CN.ULM.--.HHE.sac</code></pre>
     <figcaption><strong>图 5.4.</strong> 阶段专属 <code>Rules…</code> 规则编辑弹窗（以 <code>Decon</code> 为例）。点击 <em>Done</em> 保存规则后立即触发浅黄色自动预览，绝不在确认前擅自修改决策状态。</figcaption>
   </figure>
   <p>
-    只要当前 Stage 存在已启用的有效规则，程序便自动计算无损<strong>自动预览（Auto-preview）</strong>：在道集与表格中同步以浅黄色横带标出所有命中的活跃未审阅道（图 5.5），并在底栏汇报当前作用域的命中总数。点击 <em>Apply preview</em> 或按 <span class="kbd">A</span>，即以单条可撤销批处理事务提交这些剔除操作；已被手动标为 <code>accepted</code> 的道默认受到保护，不会被规则批量覆盖。
+    只要当前 Stage 存在已启用的有效规则，程序便自动计算无损<strong>自动预览（Auto-preview）</strong>：在道集与表格中同步以浅黄色横带标出所有命中的活跃道（<code>unreviewed</code> 与 <code>accepted</code>，图 5.5），并在底栏汇报当前作用域的命中总数。规则变化时，已被接受的 <code>accepted</code> 道也会被重新检查。点击 <em>Apply preview</em> 或按 <span class="kbd">A</span>，即以单条可撤销批处理事务提交这些剔除操作；命中的 <code>accepted</code> 道会改为 <code>rejected</code>。只有已经处于 <code>rejected</code> 的道不参与预览，直到被恢复。
   </p>
   <figure>
     <img src="figures/gather_preview.png" alt="CN.ULM 自动预览浅黄高亮截图">
